@@ -55,6 +55,7 @@ function body(lang, page) {
 <section class="card reveal" aria-labelledby="about"><h2 id="about">${esc(p.aboutTitle)}</h2><p>${esc(p.about)}</p></section>
 <div class="grid">
   <section class="card reveal" aria-labelledby="interests"><h2 id="interests">${esc(p.interestsTitle)}</h2>${list(p.interests)}</section>
+  <section class="card reveal" aria-labelledby="hobbies"><h2 id="hobbies">${esc(p.hobbiesTitle)}</h2>${list(p.hobbies)}</section>
   <section class="card reveal" aria-labelledby="achievements"><h2 id="achievements">${esc(p.achievementsTitle)}</h2>${list(p.achievements)}</section>
   <section class="card reveal" aria-labelledby="extra"><h2 id="extra">${esc(p.extraTitle)}</h2>${list(p.extra)}</section>
   <section class="card reveal" aria-labelledby="plans"><h2 id="plans">${esc(p.plansTitle)}</h2>${list(p.plans)}</section>
@@ -86,7 +87,8 @@ ${school}
 <section class="card reveal" aria-labelledby="projects"><h2 id="projects">${esc(p.projectsTitle)}</h2><ul class="bullets">${projects}</ul></section>`;
   }
   // contact
-  const links = common.links.map((l) => `<li>${extLink(l.url, l.label)}</li>`).join('');
+  const mail = common.email ? `<li>${esc(c.ui.email)}: <a href="mailto:${esc(common.email)}">${esc(common.email)}</a></li>` : '';
+  const links = mail + common.links.map((l) => `<li>${extLink(l.url, l.label)}</li>`).join('');
   return `<h1 class="reveal">${esc(p.h1)}</h1>
 <section class="card reveal" aria-labelledby="links"><h2 id="links">${esc(p.linksTitle)}</h2><p>${esc(p.linksText)}</p><ul class="bullets">${links}</ul></section>
 <section class="card reveal" aria-labelledby="privacy"><h2 id="privacy">${esc(p.privacyTitle)}</h2>${list(p.privacy)}</section>`;

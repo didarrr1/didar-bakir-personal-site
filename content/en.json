@@ -1,71 +1,208 @@
 {
   "langName": "English",
   "name": "Didar Bakir",
-  "nav": { "index": "Home", "education": "Education", "experience": "Experience & Projects", "contact": "Contact" },
-  "ui": {
-    "skip": "Skip to content", "menu": "Menu", "mainNav": "Main navigation", "language": "Language",
-    "footer": "Personal website, built with AI assistance and reviewed by me", "privacyLink": "Privacy statement"
+  "nav": {
+    "index": "Home",
+    "education": "Education",
+    "experience": "Experience & Projects",
+    "contact": "Contact"
   },
-  "semesters": { "2024f": "2024-2025, autumn", "2025s": "2024-2025, spring", "2025f": "2025-2026, autumn", "2026s": "2025-2026, spring" },
+  "ui": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "mainNav": "Main navigation",
+    "language": "Language",
+    "footer": "Personal website, built with AI assistance and reviewed by me",
+    "privacyLink": "Privacy statement",
+    "email": "Email"
+  },
+  "semesters": {
+    "2024f": "2024-2025, autumn",
+    "2025s": "2024-2025, spring",
+    "2025f": "2025-2026, autumn",
+    "2026s": "2025-2026, spring"
+  },
   "subjects": {
-    "LAN1198": { "name": "Foreign Language (English, Upper-Intermediate B2)", "desc": "Academic and professional English: reading, writing, presentations." },
-    "INFT1101": { "name": "Information and Communication Technologies", "desc": "Basics of computers, networks, the internet and office tools." },
-    "HUM1101": { "name": "History of Kazakhstan", "desc": "Main periods and events in the history of Kazakhstan." },
-    "MAT1245": { "name": "Calculus 1", "desc": "Limits, derivatives and their applications." },
-    "MATH1203": { "name": "Linear Algebra for Engineers", "desc": "Matrices, vectors, systems of linear equations." },
-    "CSCI1103": { "name": "Programming Principles I", "desc": "First programming course: variables, conditions, loops, functions." },
-    "CSCI1102": { "name": "Discrete Structures", "desc": "Logic, sets, combinatorics, graphs." },
-    "LAN1198b": { "name": "Foreign Language (English, Upper-Intermediate B2)", "desc": "Second part of the B2 English course." },
-    "MAT1246": { "name": "Calculus 2", "desc": "Integrals, series and their applications." },
-    "HUM1141": { "name": "Module of Socio-Political Knowledge", "desc": "Political science, sociology and related social sciences." },
-    "CSCI1204": { "name": "Programming Principles II", "desc": "Continuation of programming: data structures in code, larger programs." },
-    "CSCI2105": { "name": "Algorithms and Data Structures", "desc": "Sorting, searching, lists, trees, graphs and complexity." },
-    "CSCI3115": { "name": "Computer Systems Architecture", "desc": "How processors, memory and input/output work together." },
-    "CSCI2104": { "name": "Databases", "desc": "Relational model, SQL, database design." },
-    "LAN1119": { "name": "Russian Language", "desc": "Russian for academic and professional communication." },
-    "STAT2201": { "name": "Statistics", "desc": "Descriptive statistics, probability, data analysis." },
-    "PHE108": { "name": "Physical Education", "desc": "Physical training and sport." },
-    "CSCI4236": { "name": "Power BI: Business Analysis and Data Visualization", "desc": "Data models, reports and dashboards in Power BI." },
-    "INFT2205": { "name": "Web Development", "desc": "HTML, CSS, JavaScript and building websites." },
-    "INFT2102": { "name": "IT Infrastructure and Computer Networks", "desc": "Network models, addressing, switching and routing, IT infrastructure." },
-    "CSCI2106": { "name": "Object-Oriented Programming and Design", "desc": "Classes, objects, inheritance and software design principles." },
-    "LAN1176": { "name": "Professional Kazakh (C2)", "desc": "Kazakh for professional and academic communication." },
-    "PHE108b": { "name": "Physical Education", "desc": "Physical training and sport (second semester)." }
+    "LAN1198": {
+      "name": "Foreign Language (English, Upper-Intermediate B2)",
+      "desc": "Academic and professional English: reading, writing, presentations."
+    },
+    "INFT1101": {
+      "name": "Information and Communication Technologies",
+      "desc": "Basics of computers, networks, the internet and office tools."
+    },
+    "HUM1101": {
+      "name": "History of Kazakhstan",
+      "desc": "Main periods and events in the history of Kazakhstan."
+    },
+    "MAT1245": {
+      "name": "Calculus 1",
+      "desc": "Limits, derivatives and their applications."
+    },
+    "MATH1203": {
+      "name": "Linear Algebra for Engineers",
+      "desc": "Matrices, vectors, systems of linear equations."
+    },
+    "CSCI1103": {
+      "name": "Programming Principles I",
+      "desc": "First programming course: variables, conditions, loops, functions."
+    },
+    "CSCI1102": {
+      "name": "Discrete Structures",
+      "desc": "Logic, sets, combinatorics, graphs."
+    },
+    "LAN1198b": {
+      "name": "Foreign Language (English, Upper-Intermediate B2)",
+      "desc": "Second part of the B2 English course."
+    },
+    "MAT1246": {
+      "name": "Calculus 2",
+      "desc": "Integrals, series and their applications."
+    },
+    "HUM1141": {
+      "name": "Module of Socio-Political Knowledge",
+      "desc": "Political science, sociology and related social sciences."
+    },
+    "CSCI1204": {
+      "name": "Programming Principles II",
+      "desc": "Continuation of programming: data structures in code, larger programs."
+    },
+    "CSCI2105": {
+      "name": "Algorithms and Data Structures",
+      "desc": "Sorting, searching, lists, trees, graphs and complexity."
+    },
+    "CSCI3115": {
+      "name": "Computer Systems Architecture",
+      "desc": "How processors, memory and input/output work together."
+    },
+    "CSCI2104": {
+      "name": "Databases",
+      "desc": "Relational model, SQL, database design."
+    },
+    "LAN1119": {
+      "name": "Russian Language",
+      "desc": "Russian for academic and professional communication."
+    },
+    "STAT2201": {
+      "name": "Statistics",
+      "desc": "Descriptive statistics, probability, data analysis."
+    },
+    "PHE108": {
+      "name": "Physical Education",
+      "desc": "Physical training and sport."
+    },
+    "CSCI4236": {
+      "name": "Power BI: Business Analysis and Data Visualization",
+      "desc": "Data models, reports and dashboards in Power BI."
+    },
+    "INFT2205": {
+      "name": "Web Development",
+      "desc": "HTML, CSS, JavaScript and building websites."
+    },
+    "INFT2102": {
+      "name": "IT Infrastructure and Computer Networks",
+      "desc": "Network models, addressing, switching and routing, IT infrastructure."
+    },
+    "CSCI2106": {
+      "name": "Object-Oriented Programming and Design",
+      "desc": "Classes, objects, inheritance and software design principles."
+    },
+    "LAN1176": {
+      "name": "Professional Kazakh (C2)",
+      "desc": "Kazakh for professional and academic communication."
+    },
+    "PHE108b": {
+      "name": "Physical Education",
+      "desc": "Physical training and sport (second semester)."
+    }
   },
   "projects": {
-    "smartCampus": { "name": "Smart Campus Room Availability Checker", "desc": "Course project (React + TypeScript): checks whether a campus room is free, with automated tests and an AI-assisted workflow." },
-    "lowcode": { "name": "Code-based vs Low-code comparison", "desc": "The same room checker built twice, in plain JavaScript and in Appsmith, then compared on tests, security and cost." },
-    "labLoan": { "name": "Lab Equipment Loan Checker", "desc": "Course assignment: a small rule-based web app with a code-based and a low-code version." }
+    "smartCampus": {
+      "name": "Smart Campus Room Availability Checker",
+      "desc": "Course project (React + TypeScript): checks whether a campus room is free, with automated tests and an AI-assisted workflow."
+    },
+    "lowcode": {
+      "name": "Code-based vs Low-code comparison",
+      "desc": "The same room checker built twice, in plain JavaScript and in Appsmith, then compared on tests, security and cost."
+    },
+    "labLoan": {
+      "name": "Lab Equipment Loan Checker",
+      "desc": "Course assignment: a small rule-based web app with a code-based and a low-code version."
+    }
   },
   "skills": [
-    { "area": "Networking", "items": "IP addressing, subnetting, VLAN, DNS, DHCP" },
-    { "area": "Installation", "items": "Router and antenna setup, cable crimping, connection testing, troubleshooting" },
-    { "area": "Fiber optics", "items": "GPON basics, assisting with fiber splicing" },
-    { "area": "Security", "items": "Layer 2 security, cryptography basics, VPN, IPsec, threat intelligence basics" },
-    { "area": "Tools", "items": "Cisco Packet Tracer, Git and GitHub, Power BI" },
-    { "area": "Languages", "items": "Kazakh (fluent), Russian (fluent), English (B2)" }
+    {
+      "area": "Networking",
+      "items": "IP addressing, subnetting, VLAN, DNS, DHCP"
+    },
+    {
+      "area": "Installation",
+      "items": "Router and antenna setup, cable crimping, connection testing, troubleshooting"
+    },
+    {
+      "area": "Fiber optics",
+      "items": "GPON basics, assisting with fiber splicing"
+    },
+    {
+      "area": "Security",
+      "items": "Layer 2 security, cryptography basics, VPN, IPsec, threat intelligence basics"
+    },
+    {
+      "area": "Tools",
+      "items": "Cisco Packet Tracer, Git and GitHub, Power BI"
+    },
+    {
+      "area": "Languages",
+      "items": "Kazakh (fluent), Russian (fluent), English (B2)"
+    }
   ],
   "pages": {
     "index": {
-      "title": "Home", "description": "Didar Bakir - Information Systems student at KBTU, interested in computer networks and network security.",
+      "title": "Home",
+      "description": "Didar Bakir - Information Systems student at KBTU, interested in computer networks and network security.",
       "eyebrow": "Information Systems student · KBTU, Almaty",
       "lead": "I study Information Systems at the Kazakh-British Technical University and focus on computer networks and network security.",
       "status": "Looking for an internship or an entry-level role in computer networking.",
-      "ctaWork": "See my experience", "ctaContact": "Contact me",
+      "ctaWork": "See my experience",
+      "ctaContact": "Contact me",
       "aboutTitle": "About me",
       "about": "I am a third-year student. Before university I spent three summers installing networks for a telecommunications company, so I like work where theory meets real equipment. Now I am deepening my knowledge of network security at Cisco Networking Academy.",
       "interestsTitle": "Interests",
-      "interests": ["Computer networks and how the internet works", "Network security and cyber threat intelligence", "Hands-on work with network equipment"],
+      "interests": [
+        "Computer networks and how the internet works",
+        "Network security and cyber threat intelligence",
+        "Hands-on work with network equipment"
+      ],
       "achievementsTitle": "Achievements",
-      "achievements": ["Certificate: Introduction to Cybersecurity, Cisco Networking Academy (October 2026)", "Certificate: Cyber Threat Intelligence, CTI Academy (October 2026)", "Three summers of paid work as a network installer (2021-2023)"],
+      "achievements": [
+        "2nd place at a republican (national) chess tournament in Kazakhstan",
+        "Certificate: Introduction to Cybersecurity, Cisco Networking Academy (October 2026)",
+        "Certificate: Cyber Threat Intelligence, CTI Academy (October 2026)",
+        "Three summers of paid work as a network installer (2021-2023)"
+      ],
       "extraTitle": "Extracurricular learning",
-      "extra": ["Network Security course at Cisco Networking Academy (in progress, autumn 2026)", "Self-study of VPNs, IPsec and Cisco ASA firewalls"],
+      "extra": [
+        "Network Security course at Cisco Networking Academy (in progress, autumn 2026)",
+        "Self-study of VPNs, IPsec and Cisco ASA firewalls"
+      ],
       "plansTitle": "Future plans",
-      "plans": ["Finish the Bachelor's degree in Information Systems (expected 2028)", "Complete the Cisco Network Security course", "Start a career as a network engineer and grow towards network security"]
+      "plans": [
+        "Finish the Bachelor's degree in Information Systems (expected 2028)",
+        "Complete the Cisco Network Security course",
+        "Start a career as a network engineer and grow towards network security"
+      ],
+      "hobbiesTitle": "Hobbies",
+      "hobbies": [
+        "Football",
+        "Chess",
+        "Reading books"
+      ]
     },
     "education": {
-      "title": "Education", "description": "Education of Didar Bakir: KBTU, Information Systems, completed subjects.",
-      "h1": "Education", "uniTitle": "University",
+      "title": "Education",
+      "description": "Education of Didar Bakir: KBTU, Information Systems, completed subjects.",
+      "h1": "Education",
+      "uniTitle": "University",
       "uni": "Kazakh-British Technical University (KBTU), Almaty",
       "major": "Bachelor's degree in Information Systems",
       "years": "2024 - 2028 (expected), currently in the third year",
@@ -74,21 +211,40 @@
       "subjectsNote": "Course code and a short description. Grades are not published."
     },
     "experience": {
-      "title": "Experience & Projects", "description": "Work experience, certificates, skills and projects of Didar Bakir.",
-      "h1": "Experience & Projects", "workTitle": "Work experience",
+      "title": "Experience & Projects",
+      "description": "Work experience, certificates, skills and projects of Didar Bakir.",
+      "h1": "Experience & Projects",
+      "workTitle": "Work experience",
       "jobTitle": "Network Installer, ALEMLINE LLP",
       "jobMeta": "Kentau · summers 2021-2023 (trainee in 2021)",
-      "jobItems": ["Connected subscribers in apartment buildings and private homes", "Set up routers and antennas, tested connections and fixed faults", "Assisted with fiber splicing and splice closures on GPON networks", "Worked with switches, routers, antennas, network cable, connectors and crimping tools"],
+      "jobItems": [
+        "Connected subscribers in apartment buildings and private homes",
+        "Set up routers and antennas, tested connections and fixed faults",
+        "Assisted with fiber splicing and splice closures on GPON networks",
+        "Worked with switches, routers, antennas, network cable, connectors and crimping tools"
+      ],
       "certsTitle": "Courses and certificates",
-      "certs": ["Introduction to Cybersecurity - Cisco Networking Academy, certificate, October 2026", "Cyber Threat Intelligence - CTI Academy, certificate, October 2026", "Network Security - Cisco Networking Academy, in progress (completed: Layer 2 security, cryptography, public key cryptography, VPNs, site-to-site IPsec VPNs; now studying Cisco ASA firewalls)"],
-      "skillsTitle": "Skills", "projectsTitle": "Projects", "repoLink": "Source code on GitHub"
+      "certs": [
+        "Introduction to Cybersecurity - Cisco Networking Academy, certificate, October 2026",
+        "Cyber Threat Intelligence - CTI Academy, certificate, October 2026",
+        "Network Security - Cisco Networking Academy, in progress (completed: Layer 2 security, cryptography, public key cryptography, VPNs, site-to-site IPsec VPNs; now studying Cisco ASA firewalls)"
+      ],
+      "skillsTitle": "Skills",
+      "projectsTitle": "Projects",
+      "repoLink": "Source code on GitHub"
     },
     "contact": {
-      "title": "Contact", "description": "How to contact Didar Bakir and the privacy statement of this website.",
-      "h1": "Contact", "linksTitle": "Professional links",
-      "linksText": "The best way to reach me is a message on LinkedIn.",
+      "title": "Contact",
+      "description": "How to contact Didar Bakir and the privacy statement of this website.",
+      "h1": "Contact",
+      "linksTitle": "Professional links",
+      "linksText": "The best way to reach me is my university email or a message on LinkedIn.",
       "privacyTitle": "Privacy statement",
-      "privacy": ["This website does not use cookies, analytics or trackers and has no forms, so it collects no personal data.", "I publish only information I chose to share. My phone number, address and grades are intentionally not published.", "External links open LinkedIn and GitHub, which have their own privacy policies."]
+      "privacy": [
+        "This website does not use cookies, analytics or trackers and has no forms, so it collects no personal data.",
+        "I publish only information I chose to share. My phone number, address and grades are intentionally not published.",
+        "External links open LinkedIn and GitHub, which have their own privacy policies."
+      ]
     }
   }
 }

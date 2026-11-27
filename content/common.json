@@ -1,18 +1,73 @@
 {
   "school": null,
   "semesters": [
-    { "id": "2024f", "subjects": ["LAN1198", "INFT1101", "HUM1101", "MAT1245", "MATH1203", "CSCI1103"] },
-    { "id": "2025s", "subjects": ["CSCI1102", "LAN1198b", "MAT1246", "HUM1141", "CSCI1204"] },
-    { "id": "2025f", "subjects": ["CSCI2105", "CSCI3115", "CSCI2104", "LAN1119", "STAT2201", "PHE108"] },
-    { "id": "2026s", "subjects": ["CSCI4236", "INFT2205", "INFT2102", "CSCI2106", "LAN1176", "PHE108b"] }
+    {
+      "id": "2024f",
+      "subjects": [
+        "LAN1198",
+        "INFT1101",
+        "HUM1101",
+        "MAT1245",
+        "MATH1203",
+        "CSCI1103"
+      ]
+    },
+    {
+      "id": "2025s",
+      "subjects": [
+        "CSCI1102",
+        "LAN1198b",
+        "MAT1246",
+        "HUM1141",
+        "CSCI1204"
+      ]
+    },
+    {
+      "id": "2025f",
+      "subjects": [
+        "CSCI2105",
+        "CSCI3115",
+        "CSCI2104",
+        "LAN1119",
+        "STAT2201",
+        "PHE108"
+      ]
+    },
+    {
+      "id": "2026s",
+      "subjects": [
+        "CSCI4236",
+        "INFT2205",
+        "INFT2102",
+        "CSCI2106",
+        "LAN1176",
+        "PHE108b"
+      ]
+    }
   ],
   "projects": [
-    { "id": "smartCampus", "url": "https://github.com/didarrr1/smart-campus-room-availability-checker" },
-    { "id": "lowcode", "url": "https://github.com/didarrr1/smart-campus-lowcode-vs-code" },
-    { "id": "labLoan", "url": "https://github.com/didarrr1/lab-loan-checker" }
+    {
+      "id": "smartCampus",
+      "url": "https://github.com/didarrr1/smart-campus-room-availability-checker"
+    },
+    {
+      "id": "lowcode",
+      "url": "https://github.com/didarrr1/smart-campus-lowcode-vs-code"
+    },
+    {
+      "id": "labLoan",
+      "url": "https://github.com/didarrr1/lab-loan-checker"
+    }
   ],
   "links": [
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/didar-bakir-9b1951442" },
-    { "label": "GitHub", "url": "https://github.com/didarrr1" }
-  ]
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/didar-bakir-9b1951442"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/didarrr1"
+    }
+  ],
+  "email": "d_bakir@kbtu.kz"
 }
