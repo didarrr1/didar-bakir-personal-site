@@ -62,9 +62,7 @@ h3 { font-size: 1.05rem; margin: 0 0 6px; }
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; padding: 18px 0; }
 .site-footer p { margin: 4px 0; }
 
-/* entrance animation, only when JS runs and the user allows motion */
-/* a one-time CSS animation that always ends visible (no JavaScript needed) */
-/* only movement, never opacity 0: if a browser pauses animations, the text is still readable */
+/* entrance animation: only movement, never opacity 0, so paused animations still leave text readable */
 @keyframes rise { from { transform: translateY(10px); } to { transform: none; } }
 .reveal { animation: rise .45s ease-out both; }
 .reveal:nth-child(2) { animation-delay: .05s; } .reveal:nth-child(3) { animation-delay: .1s; } .reveal:nth-child(4) { animation-delay: .15s; }

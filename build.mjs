@@ -1,6 +1,6 @@
 // Static site generator (no dependencies): content/*.json + templates below -> dist/{kk,ru,en}/*.html
 // Run: node build.mjs     Output folder dist/ is what gets uploaded to InfinityFree htdocs/.
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync, statSync } from 'node:fs';
 
 const LANGS = ['kk', 'ru', 'en'];
 const PAGES = ['index', 'education', 'experience', 'contact'];
@@ -122,7 +122,15 @@ ${footer(lang)}
 `;
 }
 
-rmSync('dist', { recursive: true, force: true });
+// Empty dist/ file by file (keeps folders, so an open folder in Explorer/terminal cannot block the build)
+function clean(dir) {
+  if (!existsSync(dir)) return;
+  for (const name of readdirSync(dir)) {
+    const p = `${dir}/${name}`;
+    if (statSync(p).isDirectory()) clean(p); else rmSync(p);
+  }
+}
+clean('dist');
 for (const lang of LANGS) {
   mkdirSync(`dist/${lang}`, { recursive: true });
   for (const page of PAGES) writeFileSync(`dist/${lang}/${file(page)}`, render(lang, page), 'utf8');
