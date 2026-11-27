@@ -66,7 +66,7 @@ Date: 2026-11-27. Author: Bakir Didar (24B031711). Status: draft for Checkpoint 
 | Priority | Item | Iteration |
 |---|---|---|
 | Must | FR-01-FR-10, NFR-01-NFR-08, three languages | 1 |
-| Must | Previous school (FR-03): waiting for the student's data | 2 |
+| Must | Previous school (FR-03): BIL Turkestan, 2024 - **done 2026-11-28** | 2 |
 | Should | Hobbies (football, chess, reading), chess achievement, university email: **done 2026-11-27**; photo still open | 2 |
 | Should | Translation review by the student (especially Kazakh) | 2 |
 | Could | Dark/light theme switch, subtle scroll animations | 2 |

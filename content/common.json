@@ -1,5 +1,9 @@
 {
-  "school": null,
+  "school": {
+    "en": "Bilim-Innovation Lyceum (BIL), Turkestan - graduated in 2024",
+    "ru": "Білім-инновационный лицей (БИЛ), Туркестан - выпуск 2024 года",
+    "kk": "Білім-инновация лицейі (БИЛ), Түркістан - 2024 жылы бітірдім"
+  },
   "semesters": [
     {
       "id": "2024f",
