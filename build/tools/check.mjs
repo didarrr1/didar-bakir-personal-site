@@ -39,7 +39,7 @@ for (const f of html) {
   for (const img of s.match(/<img\b[^>]*>/g) || []) if (!/\balt="[^"]+"/.test(img)) bad.alt.push(r);
   if (/(src|href)="http:\/\//.test(s)) bad.http.push(r);
   for (const m of s.matchAll(/data-section="([a-z]+)"/g)) sectionsSeen.add(m[1]);
-  for (const m of s.matchAll(/(?:href|src)="([^"#]+)(?:#[^"]*)?"/g)) {
+  for (const m of s.matchAll(/(?:href|src)="([^"#?]+)(?:[?#][^"]*)?"/g)) {
     const u = m[1];
     if (/^(https:|mailto:)/.test(u)) continue;
     if (!existsSync(u.startsWith("/") ? join(SRC, u) : resolve(dirname(f), u))) bad.links.push(`${r} -> ${u}`);
@@ -66,6 +66,7 @@ for (const f of html) {
   const want = expected[name.replace('.html', '')];
   if (found.slice().sort().join() !== want.slice().sort().join()) markerErr.push(`${rel(f)}: ${found.join('/')}`);
 }
+check('A-18', 'CSS/JS links carry a content-hash version (?v=) to defeat stale caches (D-04)', html.every((f) => !/(href|src)="[^"]*assets\/[a-z-]+\.(css|js)"/.test(read(f))));
 check('A-17', 'each page has its expected data-section markers, each exactly once', !markerErr.length, markerErr.slice(0, 3).join('; '));
 
 // content files: same structure in all three languages

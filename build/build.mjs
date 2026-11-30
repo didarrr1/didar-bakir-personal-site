@@ -2,9 +2,13 @@
 // Run from the repository root: npm run build    Output folder src/ is what gets uploaded to InfinityFree htdocs/.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url))); // paths below are relative to build/
 const OUT = '../src'; // the website exactly as uploaded to InfinityFree htdocs/
+// D-04: cache busting. Asset URLs carry a content hash, so a changed CSS/JS file always gets a new URL.
+const ver = (f) => createHash('sha256').update(readFileSync(`assets/${f}`)).digest('hex').slice(0, 8);
+const V = { css: ver('style.css'), js: ver('site.js'), redirect: ver('lang-redirect.js') };
 
 const LANGS = ['kk', 'ru', 'en'];
 const PAGES = ['index', 'education', 'experience', 'contact'];
@@ -116,8 +120,8 @@ function render(lang, page) {
   <title>${esc(p.title)} · ${esc(c.name)}</title>
   <meta name="description" content="${esc(p.description)}">
   ${alternates}
-  <link rel="stylesheet" href="../assets/style.css">
-  <script src="../assets/site.js" defer></script>
+  <link rel="stylesheet" href="../assets/style.css?v=${V.css}">
+  <script src="../assets/site.js?v=${V.js}" defer></script>
 </head>
 <body>
 ${header(lang, page)}
@@ -145,4 +149,8 @@ for (const lang of LANGS) {
 }
 cpSync('assets', `${OUT}/assets`, { recursive: true });
 cpSync('root', OUT, { recursive: true });
+for (const f of ['index.html', '404.html']) {
+  const p = `${OUT}/${f}`;
+  writeFileSync(p, readFileSync(p, 'utf8').replace('assets/style.css"', `assets/style.css?v=${V.css}"`).replace('assets/lang-redirect.js"', `assets/lang-redirect.js?v=${V.redirect}"`), 'utf8');
+}
 console.log(`built ${LANGS.length * PAGES.length} pages into src/`);
