@@ -64,4 +64,4 @@ The baseline was written on 2026-11-27, before any code was generated (iteration
 - **Iteration 2, 2026-11-27 to 2026-11-30:** Didar's extra data was added (hobbies, chess result, email, school).
   Defects D-01 to D-03 found in testing were fixed. After the course Submission Guide was published on 2026-11-30,
   the repository was restructured to the course template and the automated-check markers were added (FR-11).
-- **Teacher checkpoints:** see `08_checkpoints.md`. Only checkpoints that really took place are recorded there.
+- **Teacher checkpoints:** none took place (see `08_checkpoints.md`). The Submission Guide of 2026-11-30 was the only external input that changed the plan.

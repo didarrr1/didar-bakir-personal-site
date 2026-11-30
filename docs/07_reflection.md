@@ -37,7 +37,7 @@ data-section markers for the automated grader.
 
 ## Remaining limitations
 - The manual test with another person found no problems, but I did not record the tester's device or a screenshot.
-  The teacher checkpoints are recorded only if they really took place.
+  No teacher checkpoint took place, and the documents say so.
 - I tested only in Chromium; Firefox and Safari are untested.
 - My LinkedIn profile cannot be checked without logging in.
 - The translations were generated with AI help, and I still have to review the Kazakh text myself.
