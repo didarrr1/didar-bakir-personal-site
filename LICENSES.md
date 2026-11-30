@@ -7,6 +7,7 @@
 | KBTU course codes and course names (Education page) | the author's KBTU study plan | Kazakh-British Technical University | factual names, used to describe the author's own studies; no logos or materials copied |
 | Fonts | the visitor's system fonts (`system-ui`, Segoe UI, Roboto, Arial) | the respective OS vendors | not distributed; no web fonts loaded |
 | Avatar illustration `build/assets/avatar.svg` | drawn for this site (SVG code) | Didar Bakir | MIT |
+| Site icon: `build/assets/favicon.svg`, `build/root/favicon.ico`, `apple-touch-icon.png` (DB monogram with network nodes) | drawn for this site; PNG/ICO rendered from the same design with Pillow | Didar Bakir | MIT |
 | Section icons (inline SVG in `build/build.mjs`) and the hero network pattern (CSS data URI) | drawn for this site | Didar Bakir | MIT |
 | Photos, logos, third-party images | none used | - | - |
 | Third-party components, frameworks, CDNs | none used | - | - |

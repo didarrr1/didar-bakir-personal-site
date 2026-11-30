@@ -8,7 +8,7 @@ process.chdir(fileURLToPath(new URL('.', import.meta.url))); // paths below are 
 const OUT = '../src'; // the website exactly as uploaded to InfinityFree htdocs/
 // D-04: cache busting. Asset URLs carry a content hash, so a changed CSS/JS file always gets a new URL.
 const ver = (f) => createHash('sha256').update(readFileSync(`assets/${f}`)).digest('hex').slice(0, 8);
-const V = { css: ver('style.css'), js: ver('site.js'), redirect: ver('lang-redirect.js'), avatar: ver('avatar.svg') };
+const V = { css: ver('style.css'), js: ver('site.js'), redirect: ver('lang-redirect.js'), avatar: ver('avatar.svg'), favicon: ver('favicon.svg') };
 
 const LANGS = ['kk', 'ru', 'en'];
 const PAGES = ['index', 'education', 'experience', 'contact'];
@@ -212,6 +212,9 @@ function render(lang, page) {
   <title>${esc(p.title)} · ${esc(c.name)}</title>
   <meta name="description" content="${esc(p.description)}">
   ${alternates}
+  <link rel="icon" href="../assets/favicon.svg?v=${V.favicon}" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/style.css?v=${V.css}">
   <script src="../assets/site.js?v=${V.js}" defer></script>
 </head>
@@ -243,6 +246,8 @@ cpSync('assets', `${OUT}/assets`, { recursive: true });
 cpSync('root', OUT, { recursive: true });
 for (const f of ['index.html', '404.html']) {
   const p = `${OUT}/${f}`;
-  writeFileSync(p, readFileSync(p, 'utf8').replace('assets/style.css"', `assets/style.css?v=${V.css}"`).replace('assets/lang-redirect.js"', `assets/lang-redirect.js?v=${V.redirect}"`), 'utf8');
+  writeFileSync(p, readFileSync(p, 'utf8').replace('<link rel="stylesheet"', `<link rel="icon" href="/assets/favicon.svg?v=${V.favicon}" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet"`).replace('assets/style.css"', `assets/style.css?v=${V.css}"`).replace('assets/lang-redirect.js"', `assets/lang-redirect.js?v=${V.redirect}"`), 'utf8');
 }
 console.log(`built ${LANGS.length * PAGES.length} pages into src/`);
