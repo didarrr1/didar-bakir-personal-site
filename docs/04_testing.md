@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All results are in [`tests.csv`](tests.csv): 20 tests plus re-tests, and every AC from `requirements.csv` appears
+All results are in [`tests.csv`](tests.csv): 20 tests plus 2 re-tests (T-12b, T-13b), and every AC from `requirements.csv` appears
 at least once.
 
 ## Requirements traceability
@@ -11,9 +11,9 @@ at least once.
 | AC-03 | FR-02, US-03: language switch keeps the page | T-03 | PASS |
 | AC-04 | FR-04, US-04: 23 subjects listed | T-04 | PASS |
 | AC-05 | FR-05, US-05: experience + at least 2 HTTPS project links | T-05 | PASS |
-| AC-06 | FR-09, US-06: menu at 375 px, no overflow | T-06 PASS, T-13 FAIL → D-04 → re-test T-13b | see `tests.csv` |
+| AC-06 | FR-09, US-06: menu at 375 px, no overflow | T-06 PASS; T-13 FAIL → D-04 fix → T-13b PASS | PASS |
 | AC-07 | FR-08, US-07: privacy statement | T-07 | PASS |
-| AC-08 | NFR-03, US-08: skip link first, visible focus ring | T-08 PASS, T-12 FAIL → D-04 → re-test T-12b | see `tests.csv` |
+| AC-08 | NFR-03, US-08: skip link first, visible focus ring | T-08 PASS; T-12 FAIL → D-04 fix → T-12b PASS | PASS |
 
 Extra tests without an AC:
 - T-09: navigation;
@@ -77,7 +77,7 @@ The full log is in [`evidence/defects.md`](evidence/defects.md).
 | D-01 | Sections invisible when animations are paused (`opacity: 0` start) | animation uses `transform` only | fixed 2026-11-27 |
 | D-02 | Build failed with EBUSY when `dist/` was open | output folder is emptied file by file | fixed 2026-11-28 |
 | D-03 | InfinityFree cached HTML for 30 days, so updates stayed invisible | `.htaccess`: HTML `no-cache`, CSS/JS 1 h | fixed 2026-11-28 |
-| D-04 | Browsers kept the old 30-day cached CSS/JS after the review fixes (T-12, T-13 FAIL) | content-hash `?v=` cache busting, check A-18 | fixed in commit 0dd35b0; re-test after upload |
+| D-04 | Browsers kept the old 30-day cached CSS/JS after the review fixes (T-12, T-13 FAIL) | content-hash `?v=` cache busting, check A-18 | fixed in 0dd35b0; re-tested T-12b, T-13b PASS |
 | R-01 to R-10 | findings of the agentic review | see `05_ai_review.md` | 9 acted on, 1 rejected |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
