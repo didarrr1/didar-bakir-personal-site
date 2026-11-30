@@ -6,7 +6,7 @@ keys and list lengths, so every item exists in all three languages.
 
 | Block (data-section) | Page | Items | Source | Owner | kk | ru | en |
 |---|---|---|---|---|---|---|---|
-| intro | Home | name, role line, lead, status, "About me" | CV (summary) | Didar Bakir | ✓ | ✓ | ✓ |
+| intro | Home | name, role line, lead, favourite quote (replaced the status line on 2026-12-01), "About me" | CV (summary); the quote is a well-known saying chosen by Didar, shown without attribution | Didar Bakir | ✓ | ✓ | ✓ |
 | activities | Home | interests (3), hobbies (3), achievements (4), extracurricular (2) | CV and Didar's messages (2026-11-27/28) | Didar Bakir | ✓ | ✓ | ✓ |
 | plans | Home | future plans (3) | CV (career goal, expected graduation 2028) | Didar Bakir | ✓ | ✓ | ✓ |
 | education | Education | KBTU, major, years; school: BIL Turkestan, 2024 | CV, Didar's message 2026-11-28 | Didar Bakir | ✓ | ✓ | ✓ |

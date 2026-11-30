@@ -96,7 +96,7 @@ function kzMap(lang) {
 function terminal(lang) {
   const c = t[lang], h = c.pages.index, ed = c.pages.education, ex = c.pages.experience, u = c.ui;
   const out = {
-    whoami: [c.name, h.eyebrow, h.status],
+    whoami: [c.name, h.eyebrow, h.quote],
     education: [ed.uni, ed.major, ed.years, common.school ? common.school[lang] : ''].filter(Boolean),
     skills: c.skills.map((s) => `${s.area}: ${s.items}`),
     experience: [`${ex.jobTitle} (${ex.jobMeta})`, ...ex.certs],
@@ -146,7 +146,7 @@ function body(lang, page) {
       <p class="eyebrow">${esc(p.eyebrow)}</p>
       <h1>${esc(c.name)}</h1>
       <p class="lead">${esc(p.lead)}</p>
-      <p class="status">${esc(p.status)}</p>
+      <blockquote class="quote"><p>${esc(p.quote)}</p></blockquote>
     </div>
   </div>
   <p class="cta"><a class="btn" href="experience.html">${esc(p.ctaWork)}</a> <a class="btn btn-ghost" href="contact.html">${esc(p.ctaContact)}</a></p>
