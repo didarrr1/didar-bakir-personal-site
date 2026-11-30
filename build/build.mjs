@@ -63,9 +63,51 @@ const ICON = {
   skills: svg('<path d="M14 6l4 4-8 8H6v-4z"/><path d="M13 7l4 4"/>'),
   projects: svg('<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/>'),
   links: svg('<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>'),
+  terminal: svg('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/>'),
+  clock: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
   privacy: svg('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),
 };
 const withIcons = (html) => html.replace(/<h2 id="([a-z]+)">/g, (m, id) => (ICON[id] ? `${m}<span class="ico" aria-hidden="true">${ICON[id]}</span>` : m));
+
+// Interactive terminal (iteration 4). Output lines are built from the same content JSON, escaped,
+// and shipped as <template> elements; site.js only copies them with textContent (no innerHTML of user input).
+function terminal(lang) {
+  const c = t[lang], h = c.pages.index, ed = c.pages.education, ex = c.pages.experience, u = c.ui;
+  const out = {
+    whoami: [c.name, h.eyebrow, h.status],
+    education: [ed.uni, ed.major, ed.years, common.school ? common.school[lang] : ''].filter(Boolean),
+    skills: c.skills.map((s) => `${s.area}: ${s.items}`),
+    experience: [`${ex.jobTitle} (${ex.jobMeta})`, ...ex.certs],
+    hobbies: [h.hobbies.join(', '), ...h.achievements],
+    contact: [common.email, ...common.links.map((l) => `${l.label}: ${l.url}`)],
+    help: [u.termHelp, ...Object.entries(u.termCommands).map(([k, v]) => `  ${k.padEnd(11)} ${v}`)],
+  };
+  const lines = (cmd) => out[cmd].map((x) => `<p>${esc(x)}</p>`).join('');
+  const cmds = Object.keys(u.termCommands);
+  return `<div class="bento">
+<section class="card terminal-card reveal" aria-labelledby="terminal"><h2 id="terminal">${esc(u.termTitle)}</h2>
+  <p class="muted term-hint">${esc(u.termHint)}</p>
+  <div class="terminal">
+    <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span><b>didar@kbtu:~</b></div>
+    <div class="term-buttons">${cmds.filter((k) => k !== 'clear').map((k) => `<button type="button" class="term-cmd" data-cmd="${k}">${k}</button>`).join('')}</div>
+    <div class="term-screen" id="term-out" role="log" aria-live="polite" aria-label="${esc(u.termSent)}" tabindex="0">
+      <div class="term-block"><p class="term-prompt">$ whoami</p>${lines('whoami')}</div>
+    </div>
+    <form class="term-form" id="term-form" data-unknown="${esc(u.termUnknown)}">
+      <label class="sr-only" for="term-in">${esc(u.termInput)}</label>
+      <span class="term-ps" aria-hidden="true">$</span>
+      <input id="term-in" name="cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="help">
+      <button type="submit" class="term-run">${esc(u.termRun)}</button>
+    </form>
+  </div>
+  ${Object.keys(out).map((k) => `<template data-cmd="${k}">${lines(k)}</template>`).join('')}
+</section>
+<section class="card clock-card reveal" aria-labelledby="clock"><h2 id="clock">${esc(u.clockTitle)}</h2>
+  <p class="clock-time"><time id="clock-time" data-offset-minutes="300">UTC+5</time></p>
+  <p class="clock-city">${esc(u.clockCity)} · ${esc(u.clockTz)}</p>
+</section>
+</div>`;
+}
 const list = (items) => `<ul class="bullets">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
 const extLink = (href, text, lang) => `<a href="${esc(href)}" rel="noopener noreferrer" target="_blank">${esc(text)} <span aria-hidden="true">↗</span><span class="sr-only"> (${esc(t[lang].ui.newTab)})</span></a>`;
 
@@ -88,6 +130,7 @@ function body(lang, page) {
   <ul class="stats">${p.stats.map(([n, label]) => `<li><strong>${esc(n)}</strong>${esc(label)}</li>`).join('')}</ul>
 </section>
 <section class="card reveal" aria-labelledby="about"><h2 id="about">${esc(p.aboutTitle)}</h2><p>${esc(p.about)}</p></section>
+${terminal(lang)}
 </div>
 <div class="grid" data-section="activities">
   <section class="card reveal" aria-labelledby="interests"><h2 id="interests">${esc(p.interestsTitle)}</h2>${list(p.interests)}</section>

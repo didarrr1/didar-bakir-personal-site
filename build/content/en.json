@@ -16,7 +16,26 @@
     "privacyLink": "Privacy statement",
     "email": "Email",
     "newTab": "Opens in a new tab",
-    "avatarAlt": "Avatar illustration: a person silhouette surrounded by network nodes"
+    "avatarAlt": "Avatar illustration: a person silhouette surrounded by network nodes",
+    "termTitle": "Terminal",
+    "termHint": "Click a command or type one and press Enter. Try: help",
+    "termInput": "Command",
+    "termRun": "Run",
+    "termUnknown": "command not found: {cmd}. Type \"help\" for the list.",
+    "termHelp": "Available commands:",
+    "termSent": "Output",
+    "clockTitle": "Local time",
+    "clockCity": "Shymkent, Kazakhstan",
+    "clockTz": "UTC+5",
+    "termCommands": {
+      "whoami": "who I am",
+      "education": "university and school",
+      "skills": "technical skills",
+      "experience": "work and certificates",
+      "hobbies": "hobbies and achievements",
+      "contact": "how to reach me",
+      "clear": "clear the screen"
+    }
   },
   "semesters": {
     "2024f": "2024-2025, autumn",
@@ -178,6 +197,8 @@
       "achievementsTitle": "Achievements",
       "achievements": [
         "2nd place at the Republican chess tournament in Shymkent",
+        "3rd place at the city football tournament in Shymkent (2017)",
+        "2nd place at a karate tournament in Saryagash",
         "Certificate: Introduction to Cybersecurity, Cisco Networking Academy (October 2026)",
         "Certificate: Cyber Threat Intelligence, CTI Academy (October 2026)",
         "Three summers of paid work as a network installer (2021-2023)"
@@ -185,7 +206,10 @@
       "extraTitle": "Extracurricular learning",
       "extra": [
         "Network Security course at Cisco Networking Academy (in progress, autumn 2026)",
-        "Self-study of VPNs, IPsec and Cisco ASA firewalls"
+        "Self-study of VPNs, IPsec and Cisco ASA firewalls",
+        "Chess classes (2017-2018)",
+        "Karate classes (2016-2017)",
+        "Football (2017)"
       ],
       "plansTitle": "Future plans",
       "plans": [
