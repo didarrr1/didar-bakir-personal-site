@@ -1,0 +1,87 @@
+# Design
+
+## Sitemap and wireframes
+- **Sitemap:** [`diagrams/sitemap.mmd`](diagrams/sitemap.mmd) (Mermaid). The root `index.html` chooses a language
+  and leads to `/kk/`, `/ru/` and `/en/`. Each language folder has the same 4 pages: `index.html` (Home),
+  `education.html`, `experience.html` and `contact.html`. External links go only to GitHub and LinkedIn over HTTPS.
+  There is also a root `404.html`.
+- **Low-fidelity wireframes (editable SVG):**
+  - [`wireframe-desktop-home.svg`](diagrams/wireframe-desktop-home.svg): desktop, 960 px. Header with menu and
+    KK/RU/EN, the intro hero, the About card, activity cards in a 2-column grid, the plans card, the footer.
+  - [`wireframe-desktop-education.svg`](diagrams/wireframe-desktop-education.svg): desktop. University and school
+    cards, then 4 semester cards with code, name and description.
+  - [`wireframe-mobile-home.svg`](diagrams/wireframe-mobile-home.svg): mobile, 375 px. The header collapses into a
+    "Menu" button (`data-testid="menu"`); the open menu shows the page links and the language buttons; all cards
+    are in one column.
+- PNG renders for the report are in `diagrams/rendered/`.
+
+## UML diagrams
+| Diagram | Source | Shows |
+|---|---|---|
+| Sequence diagram | [`diagrams/sequence-language-switch.mmd`](diagrams/sequence-language-switch.mmd) | A visitor opens the root, is redirected to the browser language, opens Education and switches to KK, then lands on the same page in Kazakh with `html lang="kk"` (US-03, AC-03). |
+| Component diagram | [`diagrams/component-build.mmd`](diagrams/component-build.mmd) | Content JSON → `build.mjs` (templates + `esc()`) → generated `src/` → `check.mjs`. Then zip → InfinityFree `htdocs/` → the visitor's browser. |
+
+## Architecture and page structure
+- **Static site.** There is no server code, database or framework; the visitor's browser only loads HTML, CSS and
+  two small scripts.
+- **Build-time generation.** `build/build.mjs` (Node.js, no dependencies) reads `build/content/{kk,ru,en}.json`
+  (all visible text) and `build/content/common.json` (subject codes, project and profile links, email, school). It
+  renders 4 page templates in 3 languages into `src/`, which is the folder that gets uploaded.
+- **Shared layout on every page:**
+  - a skip link;
+  - a sticky header with the name, the menu (4 links, the current page marked with `aria-current`) and the
+    language list;
+  - `<main id="main">` with the page sections;
+  - a footer with a link to the privacy statement.
+- **Sections and grader markers (`data-section`):**
+
+  | Page | Markers |
+  |---|---|
+  | Home | `intro`, `activities`, `plans` |
+  | Education | `education`, `subjects` |
+  | Experience | `activities`, `projects` |
+  | Contact | `contact`, `privacy` |
+
+  Check A-17 verifies that each page has exactly its own markers.
+- **Hosting files:**
+  - `.htaccess`: HTTPS redirect, UTF-8, security headers (CSP, HSTS, X-Frame-Options, nosniff,
+    Referrer-Policy, Permissions-Policy), cache rules;
+  - `404.html`: a 404 page with root-absolute links.
+
+## Navigation
+- **Menu:** the same 4-item menu on every page, so any section is at most 2 clicks away (NFR-02).
+- **Mobile:** below 760 px the menu collapses behind a button (`aria-expanded`, `aria-controls`). Escape closes it.
+  Without JavaScript the menu simply stays open, using the `no-js` class.
+- **Buttons on Home:** "See my experience" and "Contact me".
+- **Links out:** external links open in a new tab with `rel="noopener noreferrer"` and a localized "opens in a new
+  tab" text for screen readers.
+
+## Language switching
+- **One folder per language.** Each language is its own folder of real HTML files with the right `<html lang>`,
+  `<title>` and `<meta description>`, plus `hreflang` alternates. A language switch is a normal link to the same
+  file name in another folder, so the visitor stays on the same page (AC-03) and the page language really changes.
+- **Language buttons:** `data-testid="lang-kk"`, `"lang-ru"`, `"lang-en"` on every page. The current language is
+  marked with `aria-current`.
+- **Root page:** `lang-redirect.js` sends the visitor to the saved language (`localStorage.lang`) or the browser
+  language, with English as the default. Without JavaScript the root shows three language buttons.
+
+## Storage
+- **Content:** JSON files in the repository. Escaping happens at build time, and there is no runtime data source.
+- **Browser:** the only browser storage is `localStorage.lang`, the last language chosen. No cookies are set by the
+  site. The hosting provider sets its own technical `__test` cookie, which the privacy statement now mentions.
+- **No user input:** there are no forms and no server-side storage.
+
+## Design decisions and trade-offs
+| ID | Decision | Alternatives considered | Trade-off |
+|---|---|---|---|
+| DD-01 | Separate static HTML per language, generated at build time | (a) one page with JS that swaps the text from a dictionary; (b) PHP templates on InfinityFree | **Pro:** the correct `<html lang>`, title and description for each language without JavaScript; each page can be bookmarked and shared; nothing runs on the server, so there is less attack surface and nothing breaks if the PHP version changes. **Con:** 12 files to upload instead of 4, and a build step is needed before each deploy. |
+| DD-02 | All text in `build/content/{kk,ru,en}.json`, kept apart from the templates | Text written directly into the HTML templates | **Pro:** translations stay consistent (check A-12 compares the structure); the student can edit the text without touching code; `esc()` makes injection through the content impossible. **Con:** an extra layer of indirection; a new field needs a template change and an entry in 3 JSON files. |
+| DD-03 | No framework, CDN or web fonts; system fonts and plain CSS | Bootstrap or Tailwind from a CDN (allowed by the brief) | **Pro:** CSP `'self'` only, no third-party supply-chain risk, pages under 10 KB, nothing to license. **Con:** more hand-written CSS; the visual style depends on the visitor's system font. |
+| DD-04 | Manual deployment via zip + File Manager | FTP client; Git-based deploy (not available on the free plan) | **Pro:** no FTP password is stored by any tool, and the student keeps control of every upload. **Con:** a manual step that can be forgotten, which is why live checks are run after every upload. |
+
+## Reused components
+- **None from third parties.** The code was generated with Claude Code for this project and reviewed by the author:
+  the generator, CSS and the two scripts.
+- **Patterns from earlier course work:** the local static server (`build/tools/serve.js`) and the zip packer are
+  small adaptations of the author's own Practice #13 tooling.
+- **Licences:** listed in `LICENSES.md`.

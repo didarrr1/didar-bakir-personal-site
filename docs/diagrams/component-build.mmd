@@ -6,9 +6,9 @@ flowchart LR
     CM["build/content/common.json<br/>(subject codes, links, email, school)"]
     T["build/build.mjs<br/>templates + esc() + page list"]
     A["build/assets<br/>style.css, site.js, lang-redirect.js"]
-    RT["build/root<br/>index.html, .htaccess"]
-    CK["build/tools/check.mjs<br/>16 automated checks"]
-    SRC["src/<br/>generated website (13 HTML + assets)"]
+    RT["build/root<br/>index.html, 404.html, .htaccess"]
+    CK["build/tools/check.mjs<br/>17 automated checks"]
+    SRC["src/<br/>generated website (14 HTML + assets)"]
     CJ --> T
     CM --> T
     T --> SRC
