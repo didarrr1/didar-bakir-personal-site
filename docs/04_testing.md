@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All results are in [`tests.csv`](tests.csv): 20 tests plus 2 re-tests (T-12b, T-13b), and every AC from `requirements.csv` appears
+All results are in [`tests.csv`](tests.csv): 20 tests, 2 re-tests (T-12b, T-13b) and the manual user test T-21, and every AC from `requirements.csv` appears
 at least once.
 
 ## Requirements traceability
@@ -54,8 +54,8 @@ Extra tests without an AC:
   URL without `.html`. The script was fixed and re-run: 0 broken links (T-09).
 
 ## Manual user testing
-- **Status: not yet done.** The manual test with another person is required by the brief. The student was given a
-  10-task checklist on 2026-11-28.
+- **What was done:** another person tested the live site on 2026-11-30, using the 10-task checklist the student
+  was given on 2026-11-28:
   1. Identify who the person is within 10 s.
   2. Switch to Kazakh and confirm it is the same page.
   3. Find the spring 2025-2026 subjects.
@@ -66,8 +66,10 @@ Extra tests without an AC:
   8. Switch to English and back.
   9. Report anything broken or untranslated.
   10. Say what was inconvenient.
-- **What is still missing:** the tester's answers, device and browser, and any defects found. They will be recorded
-  here and as test T-21. Nothing is reported until the test has really taken place.
+- **Result (test T-21):** the student reported the tester's verdict: everything works well, and no problems were
+  found. No defects came out of this test, so no corrections were needed.
+- **Limitation of the evidence:** the result is the student's report. The tester's initials, device and browser
+  were not recorded, and there is no screenshot of the session.
 
 ## Defects and corrections
 The full log is in [`evidence/defects.md`](evidence/defects.md).

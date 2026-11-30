@@ -36,8 +36,8 @@ data-section markers for the automated grader.
   documentation.
 
 ## Remaining limitations
-- The manual test with another person and the teacher checkpoints are still pending. They are marked as pending,
-  not as passed.
+- The manual test with another person found no problems, but I did not record the tester's device or a screenshot.
+  The teacher checkpoints are recorded only if they really took place.
 - I tested only in Chromium; Firefox and Safari are untested.
 - My LinkedIn profile cannot be checked without logging in.
 - The translations were generated with AI help, and I still have to review the Kazakh text myself.
@@ -45,6 +45,6 @@ data-section markers for the automated grader.
 - Every update needs a manual zip upload.
 
 ## Next improvement
-First I will finish the manual test and fix what my tester finds. Then I would add a GitHub Action that runs
+Next I would add a GitHub Action that runs
 `npm run check` on every push, and a Lighthouse accessibility audit. The main lesson for me: the AI made writing the
 code fast, but checking every claim on the real hosted site took most of the time and found most of the problems.
