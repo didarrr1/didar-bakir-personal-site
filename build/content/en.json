@@ -25,7 +25,7 @@
     "termHelp": "Available commands:",
     "termSent": "Output",
     "clockTitle": "Local time",
-    "clockCity": "Shymkent, Kazakhstan",
+    "clockCity": "Almaty, Kazakhstan",
     "clockTz": "UTC+5",
     "termCommands": {
       "whoami": "who I am",
@@ -35,7 +35,9 @@
       "hobbies": "hobbies and achievements",
       "contact": "how to reach me",
       "clear": "clear the screen"
-    }
+    },
+    "mapCity": "Almaty",
+    "mapAlt": "Schematic map of Kazakhstan with Almaty marked"
   },
   "semesters": {
     "2024f": "2024-2025, autumn",

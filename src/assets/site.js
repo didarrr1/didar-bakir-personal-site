@@ -61,7 +61,7 @@
     });
   }
 
-  // Live clock for Shymkent: fixed UTC+5 offset (all of Kazakhstan uses UTC+5 since 2024), no network request
+  // Live clock for Almaty: fixed UTC+5 offset (all of Kazakhstan uses UTC+5 since 2024), no network request
   const clock = document.getElementById('clock-time');
   if (clock) {
     const offset = Number(clock.dataset.offsetMinutes) || 300;

@@ -160,3 +160,12 @@ main > h1, main > section > h2:first-child { margin-top: 8px; }
 .chooser h1 { color: #ffffff; }
 .chooser ul { list-style: none; padding: 0; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .chooser .btn { background: var(--hero-accent); color: #07111f; }
+
+/* schematic map under the clock (iteration 5) */
+.kz-map { width: 100%; height: auto; margin-top: 14px; }
+.kz-land { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; }
+.kz-dot { fill: var(--teal); stroke: var(--surface); stroke-width: 2; }
+.kz-pulse { fill: var(--teal); opacity: .35; transform-box: fill-box; transform-origin: center; animation: kzpulse 2s ease-out infinite; }
+.kz-label { fill: var(--text); font: 700 15px system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+@keyframes kzpulse { from { transform: scale(.6); opacity: .5; } to { transform: scale(2.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .kz-pulse { animation: none; } }

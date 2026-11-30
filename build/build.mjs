@@ -69,6 +69,28 @@ const ICON = {
 };
 const withIcons = (html) => html.replace(/<h2 id="([a-z]+)">/g, (m, id) => (ICON[id] ? `${m}<span class="ico" aria-hidden="true">${ICON[id]}</span>` : m));
 
+// Schematic map of Kazakhstan (iteration 5): simplified border polygon (lon, lat), equirectangular projection,
+// drawn as inline SVG - no map tiles, no third-party requests.
+const KZ = [[49.0,46.4],[48.6,47.5],[47.1,47.9],[46.6,48.6],[47.3,50.0],[48.7,50.6],[50.8,51.6],[53.0,51.7],[54.6,51.0],
+  [57.0,51.0],[58.5,51.0],[59.6,50.6],[61.4,50.8],[61.7,51.9],[60.0,52.0],[61.0,53.0],[60.9,53.5],[62.0,53.9],[64.0,54.0],
+  [65.2,54.6],[68.2,55.0],[69.2,55.3],[71.0,54.2],[73.5,54.0],[73.6,53.6],[75.4,54.0],[76.7,54.4],[77.9,53.3],[80.0,51.0],
+  [81.5,50.8],[83.4,51.0],[85.2,49.6],[86.7,49.8],[87.3,49.1],[85.8,48.4],[85.5,47.1],[83.1,47.3],[82.3,45.5],[79.9,44.9],
+  [80.5,42.9],[79.3,42.4],[77.0,43.0],[75.6,42.8],[74.2,43.2],[73.4,42.5],[71.8,42.8],[70.9,42.3],[69.1,41.4],[68.0,40.8],
+  [66.6,41.2],[66.0,42.0],[66.0,43.0],[64.9,43.7],[62.0,43.5],[61.0,44.4],[58.6,45.6],[56.0,45.0],[55.9,41.3],[55.0,41.6],
+  [53.0,42.1],[52.5,42.8],[51.3,43.2],[50.3,44.6],[51.3,45.2],[53.0,45.3],[53.2,46.2],[51.2,47.0]];
+const prj = ([lon, lat]) => [((lon - 46) * 10).toFixed(1), ((55.8 - lat) * 14).toFixed(1)];
+function kzMap(lang) {
+  const u = t[lang].ui;
+  const d = 'M' + KZ.map((pt) => prj(pt).join(' ')).join(' L') + ' Z';
+  const [ax, ay] = prj([76.9, 43.25]);
+  return `<svg class="kz-map" viewBox="0 0 420 215" role="img" aria-label="${esc(u.mapAlt)}" focusable="false">
+  <path class="kz-land" d="${d}"/>
+  <circle class="kz-pulse" cx="${ax}" cy="${ay}" r="9"/>
+  <circle class="kz-dot" cx="${ax}" cy="${ay}" r="5"/>
+  <text class="kz-label" x="${(+ax - 8).toFixed(1)}" y="${(+ay - 12).toFixed(1)}" text-anchor="end">${esc(u.mapCity)}</text>
+</svg>`;
+}
+
 // Interactive terminal (iteration 4). Output lines are built from the same content JSON, escaped,
 // and shipped as <template> elements; site.js only copies them with textContent (no innerHTML of user input).
 function terminal(lang) {
@@ -105,6 +127,7 @@ function terminal(lang) {
 <section class="card clock-card reveal" aria-labelledby="clock"><h2 id="clock">${esc(u.clockTitle)}</h2>
   <p class="clock-time"><time id="clock-time" data-offset-minutes="300">UTC+5</time></p>
   <p class="clock-city">${esc(u.clockCity)} · ${esc(u.clockTz)}</p>
+  ${kzMap(lang)}
 </section>
 </div>`;
 }
