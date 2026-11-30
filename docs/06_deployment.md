@@ -27,6 +27,7 @@ each language has 4 pages.
 | 2026-11-28 | `.htaccess` cache fix | edited in the File Manager |
 | 2026-11-30 | template markers and review fixes | zip |
 | 2026-11-30 | cache-busting fix D-04 | zip |
+| 2026-11-30 | iteration-3 visual redesign | zip |
 
 - **Final release `v1.0`:** the date of the tag.
 
@@ -36,6 +37,7 @@ each language has 4 pages.
 | `evidence/deploy_01_live_https_ru_home.jpg` | first live page over HTTPS |
 | `evidence/deploy_02_live_kk_education_mobile.jpg` | Kazakh page at 375 px |
 | `evidence/deploy_03_live_kk_education_school.jpg` | school added, after the cache fix |
+| `evidence/v3_05_live_en_home_dark.jpg`, `v3_06_live_ru_experience_375.jpg` | the live site after the iteration-3 redesign |
 | `evidence/t01_*.jpg` to `t08_*.jpg` | the test screenshots from 2026-11-30 (desktop, 375 px, KK/RU/EN, keyboard, mobile menu) |
 
 ## Checks on hosted site

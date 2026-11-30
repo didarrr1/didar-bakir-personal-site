@@ -45,7 +45,7 @@ npm start        # build and serve src/ on http://127.0.0.1:5190
 | `docs/requirements.csv`, `docs/tests.csv` | requirement IDs and the test results (traceability) |
 | `docs/diagrams/` | Mermaid sources (sitemap, sequence, component) and SVG wireframes |
 | `docs/evidence/` | screenshots, the initial prompt and first output, check logs, the defect log |
-| `ai/` | `exchange-01.md` to `exchange-06.md` (real AI exchanges) |
+| `ai/` | `exchange-01.md` to `exchange-07.md` (real AI exchanges) |
 | `submission/` | `01_Report.pdf`, `02_Source.txt`, `03_AI_Evidence.pdf`, `04_Demo.txt`, `05_presentation.pptx` |
 | `submission.json`, `LICENSES.md` | submission metadata and licences |
 

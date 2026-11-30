@@ -6,7 +6,9 @@
 | Website text in Kazakh, Russian and English (`build/content/*.json`) | written for this site from the author's CV and messages | Didar Bakir | © Didar Bakir, all rights reserved |
 | KBTU course codes and course names (Education page) | the author's KBTU study plan | Kazakh-British Technical University | factual names, used to describe the author's own studies; no logos or materials copied |
 | Fonts | the visitor's system fonts (`system-ui`, Segoe UI, Roboto, Arial) | the respective OS vendors | not distributed; no web fonts loaded |
-| Photos, icons, logos, images | none used | - | - |
+| Avatar illustration `build/assets/avatar.svg` | drawn for this site (SVG code) | Didar Bakir | MIT |
+| Section icons (inline SVG in `build/build.mjs`) and the hero network pattern (CSS data URI) | drawn for this site | Didar Bakir | MIT |
+| Photos, logos, third-party images | none used | - | - |
 | Third-party components, frameworks, CDNs | none used | - | - |
 | Diagrams (`docs/diagrams/*.mmd`, `*.svg`) | written for this project (Mermaid syntax) | Didar Bakir | MIT |
 | Hosting | InfinityFree free plan (didarbakir.freedev.app) | iFastNet / InfinityFree | InfinityFree terms of service |

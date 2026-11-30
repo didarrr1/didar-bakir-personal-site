@@ -18,7 +18,7 @@ does not mean "visible".
 
 On 30 November the teacher published the Submission Guide and a repository template. I renamed the repository to
 tsis01-24B031711 and moved the generator into build/, with the site in src/. I also added the data-testid and
-data-section markers for the automated grader.
+data-section markers for the automated grader. Finally, because the site looked grey, we redesigned it with a network theme and my own SVG avatar.
 
 ## What I verified
 - **Automated checks.** I ran 18 static checks on every build. They cover the markers, the page language, meta

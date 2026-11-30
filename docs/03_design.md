@@ -79,6 +79,26 @@
 | DD-03 | No framework, CDN or web fonts; system fonts and plain CSS | Bootstrap or Tailwind from a CDN (allowed by the brief) | **Pro:** CSP `'self'` only, no third-party supply-chain risk, pages under 10 KB, nothing to license. **Con:** more hand-written CSS; the visual style depends on the visitor's system font. |
 | DD-04 | Manual deployment via zip + File Manager | FTP client; Git-based deploy (not available on the free plan) | **Pro:** no FTP password is stored by any tool, and the student keeps control of every upload. **Con:** a manual step that can be forgotten, which is why live checks are run after every upload. |
 
+## Visual design (iteration 3)
+- **Theme:** "networks and security", matching Didar's profile.
+  - **Hero:** a dark navy gradient with a repeating SVG pattern of network nodes (a CSS data URI, allowed by CSP
+    `img-src 'self' data:`).
+  - **Accents:** teal on blue.
+  - **Cards:** a coloured top border (blue, teal, violet, amber).
+  - **Headings:** an inline SVG icon in each card heading (`aria-hidden`).
+- **Avatar:** `build/assets/avatar.svg`, drawn for this site (a person silhouette among network nodes). It has alt
+  text in all three languages. A stock placeholder silhouette was offered but not used: placeholders are not
+  allowed, and its licence was unknown.
+- **New content blocks:**
+  - stats on Home: 23 subjects, 3 summers of network installation, 2 certificates, 3 languages (all from the CV and
+    the subject list);
+  - skills as chips;
+  - the work experience as a timeline.
+- **Contrast:** every text/background pair is 4.5:1 or higher in both colour schemes. The teal was darkened to
+  #0f766e, and the current language uses dark text on teal in dark mode.
+- **Trade-off (DD-05):** the richer look adds about 7 KB of CSS and SVG but no external fonts, images or scripts,
+  so the CSP and performance budget stay the same.
+
 ## Reused components
 - **None from third parties.** The code was generated with Claude Code for this project and reviewed by the author:
   the generator, CSS and the two scripts.

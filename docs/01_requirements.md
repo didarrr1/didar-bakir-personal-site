@@ -55,7 +55,8 @@ The baseline was written on 2026-11-27, before any code was generated (iteration
 | Must | Grader markers (FR-11), template repository structure | 2 | done 2026-11-30 (7c05394) |
 | Must | HTML caching fix (NFR-09, defect D-03) | 2 | done 2026-11-28 (5a6c162) |
 | Should | Translation review by Didar (Kazakh) | 2 | open |
-| Could | Photo, dark/light theme switch | - | not planned for v1.0 |
+| Should | Visual design: the site looked too plain and grey (student feedback 2026-11-30); network theme, avatar, icons, stats, chips, timeline | 3 | done 2026-11-30 (a3603cf) |
+| Could | Real photo (only a stock placeholder was offered; an own SVG avatar is used instead), dark/light theme switch | - | not planned for v1.0 |
 | Won't | Login area, contact form | - | excluded |
 
 **What changed after each iteration**
@@ -64,4 +65,5 @@ The baseline was written on 2026-11-27, before any code was generated (iteration
 - **Iteration 2, 2026-11-27 to 2026-11-30:** Didar's extra data was added (hobbies, chess result, email, school).
   Defects D-01 to D-03 found in testing were fixed. After the course Submission Guide was published on 2026-11-30,
   the repository was restructured to the course template and the automated-check markers were added (FR-11).
+- **Iteration 3, 2026-11-30:** after the first v1.0 tag Didar said the site looked "grey, with nothing". The visual design was redone: a network-themed hero, an own SVG avatar (the stock silhouette he sent was not used because of the placeholder rule and its unknown licence), stats, section icons, coloured cards, skill chips and an experience timeline. Contrast was re-checked and the tests re-run (T-22).
 - **Teacher checkpoints:** none took place (see `08_checkpoints.md`). The Submission Guide of 2026-11-30 was the only external input that changed the plan.
