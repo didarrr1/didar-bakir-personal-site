@@ -1,0 +1,20 @@
+$ npm run check   (2026-11-30 17:06:41 +0500, node v22.23.5)
+PASS  A-01  site has 13 HTML files (root + 4 pages x 3 languages)  - 13 found
+PASS  A-02  every page declares <meta charset="utf-8">
+PASS  A-03  every page has the viewport meta tag
+PASS  A-04  every page has a meaningful <title>
+PASS  A-05  <html lang> matches the language folder (kk/ru/en)
+PASS  A-06  language buttons data-testid lang-kk/ru/en on every page
+PASS  A-07  mobile menu button data-testid="menu" on every language page
+PASS  A-08  all data-section markers present (intro, education, subjects, activities, projects, plans, contact, privacy)
+PASS  A-09  every <img> has non-empty alt text  - no images on the site
+PASS  A-10  no insecure http:// assets or links
+PASS  A-11  all internal links and assets resolve to existing files
+PASS  A-12  kk/ru/en content files have identical keys and list lengths
+PASS  A-13  Kazakh pages contain Kazakh-specific letters (UTF-8 intact)
+PASS  A-14  no phone number pattern published (+7 / 8 7xx)
+PASS  A-15  Content-Security-Policy meta on every language page
+PASS  A-16  no external scripts (script src is local only)
+
+all checks passed (2026-11-30, 13 HTML files)
+EXIT=0

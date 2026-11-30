@@ -1,12 +1,13 @@
 {
-  "name": "didar-bakir-personal-site",
-  "version": "0.1.0",
+  "name": "tsis01-24b031711",
+  "version": "1.0.0",
   "private": true,
-  "description": "Trilingual (kk/ru/en) personal website of Didar Bakir, TSIS #01",
+  "description": "TSIS #01: trilingual (kk/ru/en) personal website of Didar Bakir",
   "type": "module",
   "scripts": {
-    "build": "node build.mjs",
-    "start": "node build.mjs && node tools/serve.js 5190"
+    "build": "node build/build.mjs",
+    "check": "node build/tools/check.mjs",
+    "start": "node build/build.mjs && node build/tools/serve.js 5190"
   },
   "license": "MIT"
 }
