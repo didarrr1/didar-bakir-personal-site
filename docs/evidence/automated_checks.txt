@@ -1,4 +1,4 @@
-$ npm run check   (2026-11-30 21:16:04 +0500, node v22.23.5)
+$ npm run check   (2026-11-30 21:21:27 +0500, node v22.23.5)
 PASS  A-01  site has 14 HTML files (root, 404, 4 pages x 3 languages)  - 14 found
 PASS  A-02  every page declares <meta charset="utf-8">
 PASS  A-03  every page has the viewport meta tag
@@ -11,6 +11,7 @@ PASS  A-09  every <img> has non-empty alt text  - no images on the site
 PASS  A-10  no insecure http:// assets or links
 PASS  A-11  all internal links and assets resolve to existing files
 PASS  A-18  CSS/JS links carry a content-hash version (?v=) to defeat stale caches (D-04)
+PASS  A-19  meta CSP has no frame-ancestors (ignored in <meta>, causes a console error; sent as HTTP header instead)
 PASS  A-17  each page has its expected data-section markers, each exactly once
 PASS  A-12  kk/ru/en content files have identical keys and list lengths
 PASS  A-13  Kazakh pages contain Kazakh-specific letters (UTF-8 intact)

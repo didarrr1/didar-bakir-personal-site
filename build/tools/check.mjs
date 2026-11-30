@@ -67,6 +67,7 @@ for (const f of html) {
   if (found.slice().sort().join() !== want.slice().sort().join()) markerErr.push(`${rel(f)}: ${found.join('/')}`);
 }
 check('A-18', 'CSS/JS links carry a content-hash version (?v=) to defeat stale caches (D-04)', html.every((f) => !/(href|src)="[^"]*assets\/[a-z-]+\.(css|js)"/.test(read(f))));
+check('A-19', 'meta CSP has no frame-ancestors (ignored in <meta>, causes a console error; sent as HTTP header instead)', html.every((f) => !/http-equiv="Content-Security-Policy" content="[^"]*frame-ancestors/.test(read(f))));
 check('A-17', 'each page has its expected data-section markers, each exactly once', !markerErr.length, markerErr.slice(0, 3).join('; '));
 
 // content files: same structure in all three languages
