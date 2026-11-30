@@ -6,5 +6,5 @@ Known limitations:
 - Deployment is a manual zip upload through the InfinityFree File Manager (no Git deploy on the free plan).
 - Tested in Chromium (desktop and 375 px emulation); Firefox and Safari not tested by the author.
 - LinkedIn shows a login wall to logged-out visitors.
-- No photo; the chess tournament result has no year.
+- The chess tournament result has no year.
 - Pages: /kk/, /ru/, /en/ - index.html, education.html, experience.html, contact.html; root language chooser; 404.html.

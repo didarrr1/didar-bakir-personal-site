@@ -18,7 +18,7 @@ does not mean "visible".
 
 On 30 November the teacher published the Submission Guide and a repository template. I renamed the repository to
 tsis01-24B031711 and moved the generator into build/, with the site in src/. I also added the data-testid and
-data-section markers for the automated grader. Finally, because the site looked grey, we redesigned it: a network theme, my own SVG avatar, an interactive terminal and an Almaty clock with a map.
+data-section markers for the automated grader. Finally, because the site looked grey, we redesigned it: a network theme, my photo, an interactive terminal and an Almaty clock with a map.
 
 ## What I verified
 - **Automated checks.** I ran 19 static checks on every build. They cover the markers, the page language, meta
@@ -41,7 +41,7 @@ data-section markers for the automated grader. Finally, because the site looked 
 - I tested only in Chromium; Firefox and Safari are untested.
 - My LinkedIn profile cannot be checked without logging in.
 - The translations were generated with AI help, and I still have to review the Kazakh text myself.
-- The site has no photo, and the chess result has no year.
+- The chess result has no year.
 - Every update needs a manual zip upload.
 
 ## Next improvement

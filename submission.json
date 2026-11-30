@@ -18,7 +18,7 @@
     "Deployment is a manual zip upload through the InfinityFree File Manager (no Git deploy on the free plan)",
     "Tested in Chromium (desktop and 375 px emulation) only; Firefox and Safari not tested by the author",
     "LinkedIn shows a login wall to logged-out visitors, so the profile link cannot be fully verified automatically",
-    "No photo; the chess tournament result has no year",
+    "The chess tournament result has no year",
     "Claude Code has no hosted vibe-coding project page; the AI record is in ai/ and docs/evidence/"
   ]
 }

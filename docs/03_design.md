@@ -86,9 +86,9 @@
   - **Accents:** teal on blue.
   - **Cards:** a coloured top border (blue, teal, violet, amber).
   - **Headings:** an inline SVG icon in each card heading (`aria-hidden`).
-- **Avatar:** `build/assets/avatar.svg`, drawn for this site (a person silhouette among network nodes). It has alt
-  text in all three languages. A stock placeholder silhouette was offered but not used: placeholders are not
-  allowed, and its licence was unknown.
+- **Avatar:** since iteration 6, Didar's own photo `build/assets/avatar.jpg` (320 x 320 px, shown at 120 px, 88 px on
+  phones, in a teal ring with `object-fit: cover`). It has alt text in all three languages. Iterations 3-5 used an SVG
+  silhouette drawn for this site; an earlier stock placeholder was never used (placeholder rule, unknown licence).
 - **New content blocks:**
   - stats on Home: 23 subjects, 3 summers of network installation, 2 certificates, 3 languages (all from the CV and
     the subject list);

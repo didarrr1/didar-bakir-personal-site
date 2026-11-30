@@ -19,8 +19,10 @@ keys and list lengths, so every item exists in all three languages.
 | UI | all | menu, buttons, skip link, footer, page titles, meta descriptions | written for this site | Didar Bakir | ✓ | ✓ | ✓ |
 
 **Photographs, icons, certificates, external items:**
-- No photographs, icons, logos, certificate images, web fonts or third-party code are used. The site uses system
-  fonts only and has no `<img>` elements (check A-09).
+- One photograph: Didar's own portrait on Home (`build/assets/avatar.jpg`), sent by him for publication on
+  2026-12-01, cropped and saved without EXIF metadata. Its alt text is localized (check A-09).
+- No logos, certificate images, web fonts or third-party code are used. The site uses system fonts only; the icons
+  are drawn for this site.
 - The only external items are links to Didar's own LinkedIn and GitHub pages and to his three public repositories
   (see `LICENSES.md`).
 
@@ -47,7 +49,8 @@ keys and list lengths, so every item exists in all three languages.
 | Phone number (in the CV) | omitted | forbidden by the brief (check A-14) |
 | Home address, city of residence beyond "Almaty" | omitted | not needed |
 | Student ID 24B031711 | private | used only in the repository name and the submission form, not on the website |
-| Photos of Didar or other people | omitted | none provided; no login area for private photos |
+| Portrait photo of Didar | public | sent by Didar for the Home page on 2026-12-01; metadata removed |
+| Other photos of Didar or of other people | omitted | not needed; no login area for private photos |
 | Hosting and GitHub account credentials | private | never stored in the repository |
 
 ## Permissions

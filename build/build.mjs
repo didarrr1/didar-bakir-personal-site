@@ -8,7 +8,7 @@ process.chdir(fileURLToPath(new URL('.', import.meta.url))); // paths below are 
 const OUT = '../src'; // the website exactly as uploaded to InfinityFree htdocs/
 // D-04: cache busting. Asset URLs carry a content hash, so a changed CSS/JS file always gets a new URL.
 const ver = (f) => createHash('sha256').update(readFileSync(`assets/${f}`)).digest('hex').slice(0, 8);
-const V = { css: ver('style.css'), js: ver('site.js'), redirect: ver('lang-redirect.js'), avatar: ver('avatar.svg'), favicon: ver('favicon.svg') };
+const V = { css: ver('style.css'), js: ver('site.js'), redirect: ver('lang-redirect.js'), avatar: ver('avatar.jpg'), favicon: ver('favicon.svg') };
 
 const LANGS = ['kk', 'ru', 'en'];
 const PAGES = ['index', 'education', 'experience', 'contact'];
@@ -141,7 +141,7 @@ function body(lang, page) {
     return `<div data-section="intro">
 <section class="hero reveal">
   <div class="hero-row">
-    <img class="avatar" src="../assets/avatar.svg?v=${V.avatar}" width="120" height="120" alt="${esc(c.ui.avatarAlt)}">
+    <img class="avatar" src="../assets/avatar.jpg?v=${V.avatar}" width="120" height="120" alt="${esc(c.ui.avatarAlt)}">
     <div>
       <p class="eyebrow">${esc(p.eyebrow)}</p>
       <h1>${esc(c.name)}</h1>

@@ -44,7 +44,7 @@ The baseline was written on 2026-11-27, before any code was generated (iteration
 ## Exclusions
 - No login area, contact form, database, analytics, cookies or trackers.
 - No grades, documents, home address, phone number, student ID or private photos.
-- No photo of the student in this release (Didar has not provided one).
+- Didar's own portrait photo is shown on Home (sent by him for publication on 2026-12-01); no other photos.
 
 ## Backlog and iterations
 | Priority | Item | Iteration | Status |
@@ -58,7 +58,8 @@ The baseline was written on 2026-11-27, before any code was generated (iteration
 | Should | Visual design: the site looked too plain and grey (student feedback 2026-11-30); network theme, avatar, icons, stats, chips, timeline | 3 | done 2026-11-30 (a3603cf) |
 | Should | Interactive terminal (FR-12), live clock (FR-13); karate, football and chess-class achievements | 4 | done 2026-11-30 (f0e81d8, 6b21e1f) |
 | Should | Clock city changed to Almaty and a schematic SVG map of Kazakhstan (FR-13); site icon (FR-14); school honours and English olympiads | 5 | done 2026-11-30 (bcf15cc, 1f79b25, ba659ee) |
-| Could | Real photo (only a stock placeholder was offered; an own SVG avatar is used instead), dark/light theme switch | - | not planned for v1.0 |
+| Should | Real photo of Didar instead of the SVG avatar (he sent his own portrait on 2026-12-01) | 6 | done 2026-12-01 |
+| Could | Dark/light theme switch | - | not planned for v1.0 |
 | Won't | Login area, contact form | - | excluded |
 
 **What changed after each iteration**
@@ -70,4 +71,5 @@ The baseline was written on 2026-11-27, before any code was generated (iteration
 - **Iteration 3, 2026-11-30:** after the first v1.0 tag Didar said the site looked "grey, with nothing". The visual design was redone: a network-themed hero, an own SVG avatar (the stock silhouette he sent was not used because of the placeholder rule and its unknown licence), stats, section icons, coloured cards, skill chips and an experience timeline. Contrast was re-checked and the tests re-run (T-22).
 - **Iteration 4, 2026-11-30:** Didar asked for the interactive terminal and a live clock for Shymkent, and gave new facts: chess classes 2017-2018, karate classes 2016-2017 with 2nd place at a tournament in Saryagash, and 3rd place at the 2017 city football tournament in Shymkent. Defects D-05 (terminal overflow at 375 px) and D-06 (CSP console error) were found and fixed; regression test T-23.
 - **Iteration 5, 2026-11-30:** at Didar's request the clock now shows Almaty, with a schematic map of Kazakhstan under it. A site icon (favicon) replaced the browser's default globe. New facts from Didar: he graduated from school in 2024 with honours, and he took part in English language olympiads at school. No level or result was given, so none is shown. Regression test T-24.
+- **Iteration 6, 2026-12-01:** Didar sent his own portrait photo and asked to put it in place of the SVG avatar. It was cropped to a square, resized to 320 px and saved as a JPEG without metadata (`build/assets/avatar.jpg`, 13 KB); the alt text now says "Photo of Didar Bakir" in all three languages. Regression test T-25.
 - **Teacher checkpoints:** none took place (see `08_checkpoints.md`). The Submission Guide of 2026-11-30 was the only external input that changed the plan.
