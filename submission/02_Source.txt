@@ -1,0 +1,2 @@
+Repository: https://github.com/didarrr1/tsis01-24B031711
+Vibe platform project: https://github.com/didarrr1/tsis01-24B031711 (Claude Code, Claude Opus 5.5, runs locally and has no hosted project page; all AI exchanges are in ai/exchange-01..06.md and docs/evidence/)

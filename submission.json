@@ -1,0 +1,24 @@
+{
+  "student_id": "24B031711",
+  "full_name": "Bakir Didar",
+  "group": "Thu, 14 - 17",
+  "site_url": "https://didarbakir.freedev.app",
+  "repo_url": "https://github.com/didarrr1/tsis01-24B031711",
+  "release_tag": "v1.0",
+  "vibe_platform": "Claude Code (Claude desktop app), model Claude Opus 5.5",
+  "vibe_project_url": "https://github.com/didarrr1/tsis01-24B031711",
+  "languages": [
+    "kk",
+    "ru",
+    "en"
+  ],
+  "has_auth": false,
+  "known_limitations": [
+    "InfinityFree bot protection blocks non-browser clients (curl) and sets a technical __test cookie; the first visit adds ?i=1",
+    "Deployment is a manual zip upload through the InfinityFree File Manager (no Git deploy on the free plan)",
+    "Tested in Chromium (desktop and 375 px emulation) only; Firefox and Safari not tested by the author",
+    "LinkedIn shows a login wall to logged-out visitors, so the profile link cannot be fully verified automatically",
+    "No photo; the chess tournament result has no year",
+    "Claude Code has no hosted vibe-coding project page; the AI record is in ai/ and docs/evidence/"
+  ]
+}
