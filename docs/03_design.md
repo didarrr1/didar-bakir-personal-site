@@ -110,12 +110,16 @@
   - **Accessibility:** the screen is `role="log"` with `aria-live="polite"`, there is a visible label for screen
     readers, and every control is keyboard reachable. The typing effect is skipped with `prefers-reduced-motion`.
   - **Without JavaScript:** the `whoami` output is shown and the controls are hidden.
-- **Clock (FR-13):**
-  - It shows Shymkent time from the device clock plus a fixed UTC+5 offset (Kazakhstan has used one time zone,
+- **Clock and map (FR-13, iteration 5):**
+  - Under the clock there is a schematic map of Kazakhstan. It is an inline SVG drawn from a simplified border polygon (68 lon/lat points, equirectangular projection) with a pulsing marker at Almaty and a localized `aria-label`. There are no map tiles and no third-party requests; the pulse is off with `prefers-reduced-motion`.
+  - It shows Almaty time from the device clock plus a fixed UTC+5 offset (Kazakhstan has used one time zone,
     UTC+5, since 2024). It makes no network request and needs no time-zone database.
 - **DD-06 trade-off:** a real text input would normally need server-side handling. Here it is a client-side command
   lookup with no eval, no innerHTML and no network request, so it adds interactivity without attack surface. The
   cost is about 3 KB of JS and CSS.
+
+## Site icon (FR-14, iteration 5)
+- `build/assets/favicon.svg` is a DB monogram on the hero gradient with network nodes. `favicon.ico` and `apple-touch-icon.png` (180 px) are rendered from the same design with Pillow, for browsers without SVG icon support.
 
 ## Reused components
 - **None from third parties.** The code was generated with Claude Code for this project and reviewed by the author:

@@ -37,7 +37,9 @@ keys and list lengths, so every item exists in all three languages.
 | Chess: 2nd place, republican tournament, Shymkent; chess classes 2017-2018 | public | achievements given by Didar; the tournament year is not stated because Didar did not give it |
 | Karate classes 2016-2017; 2nd place at a tournament in Saryagash | public | given by Didar on 2026-11-30 |
 | Football 2017; 3rd place at the city tournament in Shymkent | public | given by Didar on 2026-11-30 |
-| Home city shown in the clock widget (Shymkent) | public | chosen by Didar for the clock; city level only, no address |
+| City shown in the clock widget and on the map (Almaty) | public | chosen by Didar for the clock; city level only, no address |
+| School graduated with honours (2024) | public | given by Didar on 2026-11-30; it is an achievement, and no individual grades are published |
+| Took part in English language olympiads at school | public | given by Didar on 2026-11-30; no level or result was given, so none is shown |
 | Hobbies (football, chess, reading) | public | required content |
 | University email d_bakir@kbtu.kz | public | contact method approved by Didar on 2026-11-27 |
 | LinkedIn and GitHub profiles | public | professional links |

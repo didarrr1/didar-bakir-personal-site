@@ -29,6 +29,7 @@ each language has 4 pages.
 | 2026-11-30 | cache-busting fix D-04 | zip |
 | 2026-11-30 | iteration-3 visual redesign | zip |
 | 2026-11-30 | iteration-4 terminal and clock; console-error fix D-06 | zip (two uploads) |
+| 2026-11-30 | iteration-5 Almaty clock and map, site icon, school honours and olympiads | zip (two uploads) |
 
 - **Final release `v1.0`:** the date of the tag.
 

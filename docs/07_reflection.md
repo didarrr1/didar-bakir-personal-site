@@ -18,7 +18,7 @@ does not mean "visible".
 
 On 30 November the teacher published the Submission Guide and a repository template. I renamed the repository to
 tsis01-24B031711 and moved the generator into build/, with the site in src/. I also added the data-testid and
-data-section markers for the automated grader. Finally, because the site looked grey, we redesigned it: a network theme, my own SVG avatar, an interactive terminal and a Shymkent clock.
+data-section markers for the automated grader. Finally, because the site looked grey, we redesigned it: a network theme, my own SVG avatar, an interactive terminal and an Almaty clock with a map.
 
 ## What I verified
 - **Automated checks.** I ran 19 static checks on every build. They cover the markers, the page language, meta
@@ -46,5 +46,5 @@ data-section markers for the automated grader. Finally, because the site looked 
 
 ## Next improvement
 Next I would add a GitHub Action that runs
-`npm run check` on every push, and a Lighthouse accessibility audit. The main lesson for me: the AI made writing the
+`npm run check` on every push, and a Lighthouse accessibility audit. The lesson: the AI made writing the
 code fast, but checking every claim on the real hosted site took most of the time and found most of the problems.

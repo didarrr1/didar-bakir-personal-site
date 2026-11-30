@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All results are in [`tests.csv`](tests.csv): 20 tests, 2 re-tests (T-12b, T-13b) the manual user test T-21 and the regression tests T-22 (redesign) and T-23 (terminal, clock), and every AC from `requirements.csv` appears
+All results are in [`tests.csv`](tests.csv): 20 tests, 2 re-tests (T-12b, T-13b) the manual user test T-21 and the regression tests T-22 (redesign) , T-23 (terminal, clock) and T-24 (map, icon, new facts), and every AC from `requirements.csv` appears
 at least once.
 
 ## Requirements traceability
