@@ -34,7 +34,10 @@ keys and list lengths, so every item exists in all three languages.
 | Grades / GPA | omitted | forbidden by the brief; the subject list explicitly says grades are not published |
 | Work experience (company, town, years, duties) | public | evidence of skills; given in the CV |
 | Certificates (names, issuers, month) | public | achievements |
-| Chess: 2nd place, republican tournament, Shymkent | public | achievement given by Didar; the year is not stated because Didar did not give it |
+| Chess: 2nd place, republican tournament, Shymkent; chess classes 2017-2018 | public | achievements given by Didar; the tournament year is not stated because Didar did not give it |
+| Karate classes 2016-2017; 2nd place at a tournament in Saryagash | public | given by Didar on 2026-11-30 |
+| Football 2017; 3rd place at the city tournament in Shymkent | public | given by Didar on 2026-11-30 |
+| Home city shown in the clock widget (Shymkent) | public | chosen by Didar for the clock; city level only, no address |
 | Hobbies (football, chess, reading) | public | required content |
 | University email d_bakir@kbtu.kz | public | contact method approved by Didar on 2026-11-27 |
 | LinkedIn and GitHub profiles | public | professional links |

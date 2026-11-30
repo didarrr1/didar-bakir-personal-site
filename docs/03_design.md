@@ -99,6 +99,24 @@
 - **Trade-off (DD-05):** the richer look adds about 7 KB of CSS and SVG but no external fonts, images or scripts,
   so the CSP and performance budget stay the same.
 
+## Interactive terminal and clock (iteration 4)
+- **Terminal (FR-12):**
+  - Buttons for `whoami`, `education`, `skills`, `experience`, `hobbies` and `contact`, plus a text input that also
+    accepts `help` and `clear`.
+  - The output lines are built at build time from the same content JSON. They are HTML-escaped and shipped as
+    `<template data-cmd>` elements.
+  - `site.js` copies them with `textContent` only. Typed input is lower-cased, cut to 40 characters and shown only
+    as text; unknown commands print a localized "command not found".
+  - **Accessibility:** the screen is `role="log"` with `aria-live="polite"`, there is a visible label for screen
+    readers, and every control is keyboard reachable. The typing effect is skipped with `prefers-reduced-motion`.
+  - **Without JavaScript:** the `whoami` output is shown and the controls are hidden.
+- **Clock (FR-13):**
+  - It shows Shymkent time from the device clock plus a fixed UTC+5 offset (Kazakhstan has used one time zone,
+    UTC+5, since 2024). It makes no network request and needs no time-zone database.
+- **DD-06 trade-off:** a real text input would normally need server-side handling. Here it is a client-side command
+  lookup with no eval, no innerHTML and no network request, so it adds interactivity without attack surface. The
+  cost is about 3 KB of JS and CSS.
+
 ## Reused components
 - **None from third parties.** The code was generated with Claude Code for this project and reviewed by the author:
   the generator, CSS and the two scripts.

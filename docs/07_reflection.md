@@ -18,10 +18,10 @@ does not mean "visible".
 
 On 30 November the teacher published the Submission Guide and a repository template. I renamed the repository to
 tsis01-24B031711 and moved the generator into build/, with the site in src/. I also added the data-testid and
-data-section markers for the automated grader. Finally, because the site looked grey, we redesigned it with a network theme and my own SVG avatar.
+data-section markers for the automated grader. Finally, because the site looked grey, we redesigned it: a network theme, my own SVG avatar, an interactive terminal and a Shymkent clock.
 
 ## What I verified
-- **Automated checks.** I ran 18 static checks on every build. They cover the markers, the page language, meta
+- **Automated checks.** I ran 19 static checks on every build. They cover the markers, the page language, meta
   tags, broken links, http assets, identical keys in all three content files, Kazakh letters and the absence of a
   phone number.
 - **The live site.** I tested it in a real browser, because InfinityFree blocks curl. I clicked the language

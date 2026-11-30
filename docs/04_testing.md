@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All results are in [`tests.csv`](tests.csv): 20 tests, 2 re-tests (T-12b, T-13b) the manual user test T-21 and the redesign regression test T-22, and every AC from `requirements.csv` appears
+All results are in [`tests.csv`](tests.csv): 20 tests, 2 re-tests (T-12b, T-13b) the manual user test T-21 and the regression tests T-22 (redesign) and T-23 (terminal, clock), and every AC from `requirements.csv` appears
 at least once.
 
 ## Requirements traceability
@@ -25,8 +25,8 @@ Extra tests without an AC:
 - T-20: deployed files equal the build.
 
 ## Automated checks
-`npm run check` runs `build/tools/check.mjs`, 18 static checks on the uploaded files in `src/`. Latest log:
-[`evidence/automated_checks.txt`](evidence/automated_checks.txt), 18/18 PASS.
+`npm run check` runs `build/tools/check.mjs`, 19 static checks on the uploaded files in `src/`. Latest log:
+[`evidence/automated_checks.txt`](evidence/automated_checks.txt), 19/19 PASS.
 
 | Check | What it verifies |
 |---|---|
@@ -44,6 +44,7 @@ Extra tests without an AC:
 | A-15 | CSP meta tag on every page |
 | A-16 | no external scripts |
 | A-18 | content-hash `?v=` on CSS/JS URLs |
+| A-19 | no `frame-ancestors` in the meta CSP (it is ignored there and causes a console error, D-06) |
 
 **Live checks in the browser:**
 - **Why a browser:** InfinityFree blocks `curl`, so the deployed site was tested with `fetch()` and DOMParser from
@@ -80,6 +81,8 @@ The full log is in [`evidence/defects.md`](evidence/defects.md).
 | D-02 | Build failed with EBUSY when `dist/` was open | output folder is emptied file by file | fixed 2026-11-28 |
 | D-03 | InfinityFree cached HTML for 30 days, so updates stayed invisible | `.htaccess`: HTML `no-cache`, CSS/JS 1 h | fixed 2026-11-28 |
 | D-04 | Browsers kept the old 30-day cached CSS/JS after the review fixes (T-12, T-13 FAIL) | content-hash `?v=` cache busting, check A-18 | fixed in 0dd35b0; re-tested T-12b, T-13b PASS |
+| D-05 | Terminal card wider than the screen at 375 px | `min-width: 0` on the grid item and the terminal | fixed 2026-11-30 |
+| D-06 | CSP console error: `frame-ancestors` in the meta tag | removed from the meta tag (still sent as a header), check A-19 | fixed 2026-11-30; console clean (T-23) |
 | R-01 to R-10 | findings of the agentic review | see `05_ai_review.md` | 9 acted on, 1 rejected |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup

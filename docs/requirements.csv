@@ -10,6 +10,8 @@ FR-08,FR,,"Contact page gives a university email, professional links (LinkedIn, 
 FR-09,FR,,"Navigation works on every page, collapses into a menu button on small screens and marks the current page",high,1
 FR-10,FR,,Site root sends the visitor to a saved or browser language (default English) and lists all three languages,medium,1
 FR-11,FR,,"Pages carry the grader markers: data-testid lang-kk/lang-ru/lang-en, menu, and data-section blocks",high,2
+FR-12,FR,,"Home page offers an interactive terminal: command buttons and a text input (whoami, education, skills, experience, hobbies, contact, help, clear) that print content in the page language",medium,4
+FR-13,FR,,Home page shows a live clock for Shymkent (UTC+5) without any network request,low,4
 NFR-01,NFR,,"Responsiveness: usable from 320 to 1920 px wide, no horizontal scrolling at 375 px",high,1
 NFR-02,NFR,,Usability: any section reachable in at most 2 clicks; same terms across the three languages,medium,1
 NFR-03,NFR,,"Accessibility: semantic HTML, correct lang, alt text, keyboard navigation, skip link, visible focus, AA contrast, reduced motion",high,1

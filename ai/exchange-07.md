@@ -14,8 +14,7 @@ The student found the site too plain ("grey") and asked to add more to it, after
 ```
 English translation: "I want to add something else to the site, it looks kind of grey, with nothing." Later in the same exchange the student chose the "techno/networks" style and sent a stock placeholder silhouette as the photo.
 
-Context given with it (the previous messages of this session): the Submission Guide (4 pages), the template zip
-listing and the gap list the assistant had produced ("what is missing by the criteria").
+Context given with it: the previous messages of this session (the live site after v1.0, the course rules on truthful content, no placeholders and no third-party code).
 
 ## Complete response
 The assistant's visible messages for this request, copied word for word from the session transcript (tool calls and their raw output are not shown):

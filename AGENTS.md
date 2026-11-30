@@ -10,7 +10,7 @@
 | Command | What it does |
 |---|---|
 | `npm run build` | `node build/build.mjs` regenerates `src/`. It must print `built 12 pages into src/`. |
-| `npm run check` | `node build/tools/check.mjs` runs 17 static checks on `src/` and `build/content/`. It must end with `all checks passed`. |
+| `npm run check` | `node build/tools/check.mjs` runs 19 static checks on `src/` and `build/content/`. It must end with `all checks passed`. |
 | `npm start` | Builds, then serves `src/` on http://127.0.0.1:5190 for manual checks. |
 
 - Node.js 18 or newer is required; there are no dependencies.
@@ -34,6 +34,7 @@
   - a skip link and a visible focus ring;
   - no `opacity: 0` animations;
   - Escape closes the menu.
+  - Terminal output uses `textContent` only.
 - **Security:** no external scripts, fonts or CDNs. The CSP (meta tag and `.htaccess` header) allows `'self'` only.
   Links that open in a new tab need `rel="noopener noreferrer"` and a localized "opens in a new tab" text.
 - **Commits:** small, with meaningful messages, and no `Co-Authored-By` trailers.

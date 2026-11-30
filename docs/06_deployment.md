@@ -28,6 +28,7 @@ each language has 4 pages.
 | 2026-11-30 | template markers and review fixes | zip |
 | 2026-11-30 | cache-busting fix D-04 | zip |
 | 2026-11-30 | iteration-3 visual redesign | zip |
+| 2026-11-30 | iteration-4 terminal and clock; console-error fix D-06 | zip (two uploads) |
 
 - **Final release `v1.0`:** the date of the tag.
 
@@ -41,7 +42,7 @@ each language has 4 pages.
 | `evidence/t01_*.jpg` to `t08_*.jpg` | the test screenshots from 2026-11-30 (desktop, 375 px, KK/RU/EN, keyboard, mobile menu) |
 
 ## Checks on hosted site
-- **Deployment procedure:** build, then `npm run check` (18/18), then zip `src/`, then File Manager **Upload &
+- **Deployment procedure:** build, then `npm run check` (19/19), then zip `src/`, then File Manager **Upload &
   Unzip** into `htdocs/`. After that, the live checks run in a real browser.
 - **What was checked on the live site** (results in `tests.csv`):
   - all 12 pages return 200 with the right `lang` and Kazakh, Russian or English titles;

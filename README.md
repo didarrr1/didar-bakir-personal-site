@@ -25,7 +25,7 @@
 Requires Node.js 18 or newer; there are no npm dependencies.
 ```
 npm run build    # build/content/*.json + build/build.mjs -> src/ (12 pages + root + 404)
-npm run check    # 17 automated checks on src/ (markers, lang, meta, links, HTTPS, privacy)
+npm run check    # 19 automated checks on src/ (markers, lang, meta, links, HTTPS, privacy)
 npm start        # build and serve src/ on http://127.0.0.1:5190
 ```
 **Deploy:**
@@ -45,7 +45,7 @@ npm start        # build and serve src/ on http://127.0.0.1:5190
 | `docs/requirements.csv`, `docs/tests.csv` | requirement IDs and the test results (traceability) |
 | `docs/diagrams/` | Mermaid sources (sitemap, sequence, component) and SVG wireframes |
 | `docs/evidence/` | screenshots, the initial prompt and first output, check logs, the defect log |
-| `ai/` | `exchange-01.md` to `exchange-07.md` (real AI exchanges) |
+| `ai/` | `exchange-01.md` to `exchange-08.md` (real AI exchanges) |
 | `submission/` | `01_Report.pdf`, `02_Source.txt`, `03_AI_Evidence.pdf`, `04_Demo.txt`, `05_presentation.pptx` |
 | `submission.json`, `LICENSES.md` | submission metadata and licences |
 
