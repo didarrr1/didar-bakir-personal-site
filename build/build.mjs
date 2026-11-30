@@ -8,7 +8,7 @@ process.chdir(fileURLToPath(new URL('.', import.meta.url))); // paths below are 
 const OUT = '../src'; // the website exactly as uploaded to InfinityFree htdocs/
 // D-04: cache busting. Asset URLs carry a content hash, so a changed CSS/JS file always gets a new URL.
 const ver = (f) => createHash('sha256').update(readFileSync(`assets/${f}`)).digest('hex').slice(0, 8);
-const V = { css: ver('style.css'), js: ver('site.js'), redirect: ver('lang-redirect.js') };
+const V = { css: ver('style.css'), js: ver('site.js'), redirect: ver('lang-redirect.js'), avatar: ver('avatar.svg') };
 
 const LANGS = ['kk', 'ru', 'en'];
 const PAGES = ['index', 'education', 'experience', 'contact'];
@@ -46,6 +46,26 @@ function footer(lang) {
 </div></footer>`;
 }
 
+
+// Section icons (inline SVG, decorative: aria-hidden). Keyed by the h2 id.
+const svg = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">${d}</svg>`;
+const ICON = {
+  about: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'),
+  interests: svg('<circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 11l10-5M7 13l10 5"/>'),
+  hobbies: svg('<path d="M9 20h6M10 20l1-6h2l1 6M8 9a4 4 0 1 1 8 0c0 2-2 3-4 3s-4-1-4-3z"/>'),
+  achievements: svg('<circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5"/>'),
+  extra: svg('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>'),
+  plans: svg('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),
+  kbtu: svg('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>'),
+  school: svg('<path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-5h4v5"/>'),
+  work: svg('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/>'),
+  certs: svg('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4M7 9h10M7 12h6"/>'),
+  skills: svg('<path d="M14 6l4 4-8 8H6v-4z"/><path d="M13 7l4 4"/>'),
+  projects: svg('<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/>'),
+  links: svg('<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>'),
+  privacy: svg('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),
+};
+const withIcons = (html) => html.replace(/<h2 id="([a-z]+)">/g, (m, id) => (ICON[id] ? `${m}<span class="ico" aria-hidden="true">${ICON[id]}</span>` : m));
 const list = (items) => `<ul class="bullets">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
 const extLink = (href, text, lang) => `<a href="${esc(href)}" rel="noopener noreferrer" target="_blank">${esc(text)} <span aria-hidden="true">↗</span><span class="sr-only"> (${esc(t[lang].ui.newTab)})</span></a>`;
 
@@ -55,11 +75,17 @@ function body(lang, page) {
   if (page === 'index') {
     return `<div data-section="intro">
 <section class="hero reveal">
-  <p class="eyebrow">${esc(p.eyebrow)}</p>
-  <h1>${esc(c.name)}</h1>
-  <p class="lead">${esc(p.lead)}</p>
-  <p class="status">${esc(p.status)}</p>
+  <div class="hero-row">
+    <img class="avatar" src="../assets/avatar.svg?v=${V.avatar}" width="120" height="120" alt="${esc(c.ui.avatarAlt)}">
+    <div>
+      <p class="eyebrow">${esc(p.eyebrow)}</p>
+      <h1>${esc(c.name)}</h1>
+      <p class="lead">${esc(p.lead)}</p>
+      <p class="status">${esc(p.status)}</p>
+    </div>
+  </div>
   <p class="cta"><a class="btn" href="experience.html">${esc(p.ctaWork)}</a> <a class="btn btn-ghost" href="contact.html">${esc(p.ctaContact)}</a></p>
+  <ul class="stats">${p.stats.map(([n, label]) => `<li><strong>${esc(n)}</strong>${esc(label)}</li>`).join('')}</ul>
 </section>
 <section class="card reveal" aria-labelledby="about"><h2 id="about">${esc(p.aboutTitle)}</h2><p>${esc(p.about)}</p></section>
 </div>
@@ -90,10 +116,10 @@ ${school}
   }
   if (page === 'experience') {
     const projects = common.projects.map((pr) => `<li><strong>${esc(c.projects[pr.id].name)}</strong><br>${esc(c.projects[pr.id].desc)}<br>${extLink(pr.url, p.repoLink, lang)}</li>`).join('');
-    const skills = c.skills.map((s) => `<div><dt>${esc(s.area)}</dt><dd>${esc(s.items)}</dd></div>`).join('');
+    const skills = c.skills.map((s) => `<div><dt>${esc(s.area)}</dt><dd>${s.items.split(', ').map((x) => `<span class="chip">${esc(x)}</span>`).join('')}</dd></div>`).join('');
     return `<h1 class="reveal">${esc(p.h1)}</h1>
 <section class="card reveal" aria-labelledby="work" data-section="activities"><h2 id="work">${esc(p.workTitle)}</h2>
-  <h3>${esc(p.jobTitle)}</h3><p class="muted">${esc(p.jobMeta)}</p>${list(p.jobItems)}</section>
+  <div class="timeline"><h3>${esc(p.jobTitle)}</h3><p class="muted">${esc(p.jobMeta)}</p>${list(p.jobItems)}</div></section>
 <section class="card reveal" aria-labelledby="certs"><h2 id="certs">${esc(p.certsTitle)}</h2>${list(p.certs)}</section>
 <section class="card reveal" aria-labelledby="skills"><h2 id="skills">${esc(p.skillsTitle)}</h2><dl class="skills">${skills}</dl></section>
 <section class="card reveal" aria-labelledby="projects" data-section="projects"><h2 id="projects">${esc(p.projectsTitle)}</h2><ul class="bullets">${projects}</ul></section>`;
@@ -126,7 +152,7 @@ function render(lang, page) {
 <body>
 ${header(lang, page)}
 <main id="main" class="wrap" tabindex="-1">
-${body(lang, page)}
+${withIcons(body(lang, page))}
 </main>
 ${footer(lang)}
 </body>

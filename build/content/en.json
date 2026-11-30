@@ -15,7 +15,8 @@
     "footer": "Personal website, built with AI assistance and reviewed by me",
     "privacyLink": "Privacy statement",
     "email": "Email",
-    "newTab": "Opens in a new tab"
+    "newTab": "Opens in a new tab",
+    "avatarAlt": "Avatar illustration: a person silhouette surrounded by network nodes"
   },
   "semesters": {
     "2024f": "2024-2025, autumn",
@@ -197,6 +198,24 @@
         "Football",
         "Chess",
         "Reading books"
+      ],
+      "stats": [
+        [
+          "23",
+          "completed subjects"
+        ],
+        [
+          "3",
+          "summers installing networks"
+        ],
+        [
+          "2",
+          "certificates in 2026"
+        ],
+        [
+          "3",
+          "languages: kk, ru, en"
+        ]
       ]
     },
     "education": {
