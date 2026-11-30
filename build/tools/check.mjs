@@ -20,7 +20,7 @@ const html = files.filter((f) => f.endsWith('.html'));
 const rel = (f) => f.slice(SRC.length + 1).replace(/\\/g, '/');
 const read = (f) => readFileSync(f, 'utf8');
 
-check('A-01', 'site has 13 HTML files (root + 4 pages x 3 languages)', html.length === 13, `${html.length} found`);
+check('A-01', 'site has 14 HTML files (root, 404, 4 pages x 3 languages)', html.length === 14, `${html.length} found`);
 
 const bad = { charset: [], viewport: [], title: [], lang: [], testid: [], menu: [], alt: [], http: [], links: [] };
 const sectionsSeen = new Set();
@@ -42,7 +42,7 @@ for (const f of html) {
   for (const m of s.matchAll(/(?:href|src)="([^"#]+)(?:#[^"]*)?"/g)) {
     const u = m[1];
     if (/^(https:|mailto:)/.test(u)) continue;
-    if (!existsSync(resolve(dirname(f), u))) bad.links.push(`${r} -> ${u}`);
+    if (!existsSync(u.startsWith("/") ? join(SRC, u) : resolve(dirname(f), u))) bad.links.push(`${r} -> ${u}`);
   }
 }
 check('A-02', 'every page declares <meta charset="utf-8">', !bad.charset.length, bad.charset.join(', '));
@@ -55,6 +55,18 @@ check('A-08', `all data-section markers present (${SECTIONS.join(', ')})`, SECTI
 check('A-09', 'every <img> has non-empty alt text', !bad.alt.length, bad.alt.join(', ') || 'no images on the site');
 check('A-10', 'no insecure http:// assets or links', !bad.http.length, bad.http.join(', '));
 check('A-11', 'all internal links and assets resolve to existing files', !bad.links.length, bad.links.slice(0, 5).join(', '));
+
+// R-08 (agentic review): each page carries its own markers exactly once
+const expected = { index: ['intro', 'activities', 'plans'], education: ['education', 'subjects'], experience: ['activities', 'projects'], contact: ['contact', 'privacy'] };
+const markerErr = [];
+for (const f of html) {
+  const [folder, name] = rel(f).split('/');
+  if (!LANGS.includes(folder)) continue;
+  const found = [...read(f).matchAll(/data-section="([a-z]+)"/g)].map((m) => m[1]);
+  const want = expected[name.replace('.html', '')];
+  if (found.slice().sort().join() !== want.slice().sort().join()) markerErr.push(`${rel(f)}: ${found.join('/')}`);
+}
+check('A-17', 'each page has its expected data-section markers, each exactly once', !markerErr.length, markerErr.slice(0, 3).join('; '));
 
 // content files: same structure in all three languages
 const content = Object.fromEntries(LANGS.map((l) => [l, JSON.parse(readFileSync(join(ROOT, 'build/content', `${l}.json`), 'utf8'))]));

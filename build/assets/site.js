@@ -12,6 +12,14 @@
       const open = nav.classList.toggle('open');
       btn.setAttribute('aria-expanded', String(open));
     });
+    // Escape closes the open mobile menu and returns focus to its button
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.focus();
+      }
+    });
   }
 
   // Remember the chosen language for the next visit to the site root

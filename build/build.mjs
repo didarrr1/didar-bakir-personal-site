@@ -43,20 +43,22 @@ function footer(lang) {
 }
 
 const list = (items) => `<ul class="bullets">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
-const extLink = (href, text) => `<a href="${esc(href)}" rel="noopener noreferrer" target="_blank">${esc(text)}<span class="sr-only"> (${'↗'})</span></a>`;
+const extLink = (href, text, lang) => `<a href="${esc(href)}" rel="noopener noreferrer" target="_blank">${esc(text)} <span aria-hidden="true">↗</span><span class="sr-only"> (${esc(t[lang].ui.newTab)})</span></a>`;
 
 function body(lang, page) {
   const c = t[lang];
   const p = c.pages[page];
   if (page === 'index') {
-    return `<section class="hero reveal" data-section="intro">
+    return `<div data-section="intro">
+<section class="hero reveal">
   <p class="eyebrow">${esc(p.eyebrow)}</p>
   <h1>${esc(c.name)}</h1>
   <p class="lead">${esc(p.lead)}</p>
   <p class="status">${esc(p.status)}</p>
   <p class="cta"><a class="btn" href="experience.html">${esc(p.ctaWork)}</a> <a class="btn btn-ghost" href="contact.html">${esc(p.ctaContact)}</a></p>
 </section>
-<section class="card reveal" aria-labelledby="about" data-section="intro"><h2 id="about">${esc(p.aboutTitle)}</h2><p>${esc(p.about)}</p></section>
+<section class="card reveal" aria-labelledby="about"><h2 id="about">${esc(p.aboutTitle)}</h2><p>${esc(p.about)}</p></section>
+</div>
 <div class="grid" data-section="activities">
   <section class="card reveal" aria-labelledby="interests"><h2 id="interests">${esc(p.interestsTitle)}</h2>${list(p.interests)}</section>
   <section class="card reveal" aria-labelledby="hobbies"><h2 id="hobbies">${esc(p.hobbiesTitle)}</h2>${list(p.hobbies)}</section>
@@ -67,21 +69,23 @@ function body(lang, page) {
   }
   if (page === 'education') {
     const school = common.school
-      ? `<section class="card reveal" data-section="education"><h2>${esc(p.schoolTitle)}</h2><p>${esc(common.school[lang])}</p></section>` : '';
+      ? `<section class="card reveal" aria-labelledby="school"><h2 id="school">${esc(p.schoolTitle)}</h2><p>${esc(common.school[lang])}</p></section>` : '';
     const sems = common.semesters.map((s) => `<section class="card reveal" aria-labelledby="sem-${s.id}">
   <h3 id="sem-${s.id}">${esc(c.semesters[s.id])}</h3>
   <ul class="subjects">${s.subjects.map((code) => `<li><span class="code">${esc(code.replace(/b$/, ''))}</span><span><strong>${esc(c.subjects[code].name)}</strong><br><span class="muted">${esc(c.subjects[code].desc)}</span></span></li>`).join('')}</ul>
 </section>`).join('');
     return `<h1 class="reveal">${esc(p.h1)}</h1>
-<section class="card reveal" aria-labelledby="kbtu" data-section="education"><h2 id="kbtu">${esc(p.uniTitle)}</h2>
+<div data-section="education">
+<section class="card reveal" aria-labelledby="kbtu"><h2 id="kbtu">${esc(p.uniTitle)}</h2>
   <p><strong>${esc(p.uni)}</strong></p><p>${esc(p.major)}</p><p class="muted">${esc(p.years)}</p></section>
 ${school}
+</div>
 <section data-section="subjects" aria-labelledby="subjects-title"><h2 class="reveal" id="subjects-title">${esc(p.subjectsTitle)}</h2>
 <p class="muted reveal">${esc(p.subjectsNote)}</p>
 <div class="grid">${sems}</div></section>`;
   }
   if (page === 'experience') {
-    const projects = common.projects.map((pr) => `<li><strong>${esc(c.projects[pr.id].name)}</strong><br>${esc(c.projects[pr.id].desc)}<br>${extLink(pr.url, p.repoLink)}</li>`).join('');
+    const projects = common.projects.map((pr) => `<li><strong>${esc(c.projects[pr.id].name)}</strong><br>${esc(c.projects[pr.id].desc)}<br>${extLink(pr.url, p.repoLink, lang)}</li>`).join('');
     const skills = c.skills.map((s) => `<div><dt>${esc(s.area)}</dt><dd>${esc(s.items)}</dd></div>`).join('');
     return `<h1 class="reveal">${esc(p.h1)}</h1>
 <section class="card reveal" aria-labelledby="work" data-section="activities"><h2 id="work">${esc(p.workTitle)}</h2>
@@ -92,7 +96,7 @@ ${school}
   }
   // contact
   const mail = common.email ? `<li>${esc(c.ui.email)}: <a href="mailto:${esc(common.email)}">${esc(common.email)}</a></li>` : '';
-  const links = mail + common.links.map((l) => `<li>${extLink(l.url, l.label)}</li>`).join('');
+  const links = mail + common.links.map((l) => `<li>${extLink(l.url, l.label, lang)}</li>`).join('');
   return `<h1 class="reveal">${esc(p.h1)}</h1>
 <section class="card reveal" aria-labelledby="links" data-section="contact"><h2 id="links">${esc(p.linksTitle)}</h2><p>${esc(p.linksText)}</p><ul class="bullets">${links}</ul></section>
 <section class="card reveal" aria-labelledby="privacy" data-section="privacy"><h2 id="privacy">${esc(p.privacyTitle)}</h2>${list(p.privacy)}</section>`;

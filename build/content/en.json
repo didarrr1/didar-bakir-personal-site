@@ -14,7 +14,8 @@
     "language": "Language",
     "footer": "Personal website, built with AI assistance and reviewed by me",
     "privacyLink": "Privacy statement",
-    "email": "Email"
+    "email": "Email",
+    "newTab": "Opens in a new tab"
   },
   "semesters": {
     "2024f": "2024-2025, autumn",
@@ -241,7 +242,8 @@
       "linksText": "The best way to reach me is my university email or a message on LinkedIn.",
       "privacyTitle": "Privacy statement",
       "privacy": [
-        "This website does not use cookies, analytics or trackers and has no forms, so it collects no personal data.",
+        "This website does not use analytics or trackers and has no forms, so it collects no personal data.",
+        "The hosting provider (InfinityFree) sets one technical cookie, __test, to block bots; this site itself sets no cookies. Your language choice is saved only in your browser (localStorage, key \"lang\") and is never sent anywhere.",
         "I publish only information I chose to share. My phone number, address and grades are intentionally not published.",
         "External links open LinkedIn and GitHub, which have their own privacy policies."
       ]

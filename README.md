@@ -1,37 +1,53 @@
-# Didar Bakir - personal website (TSIS #01)
+# TSIS #01 personal website
 
-A trilingual (Kazakh / Russian / English) personal website, built with an AI coding assistant and documented as one
-engineering process: requirements, design, code, tests, review and launch.
+## Student
+- Bakir Didar, KBTU, Information Systems, 3rd year.
+- Group: Thu, 14 - 17.
+- Course: Software Engineering (AI-driven), Teacher-Supervised Individual Study #01.
 
-- **Live:** https://didarbakir.freedev.app (InfinityFree, free subdomain, HTTPS)
-- **Course:** Software Engineering (AI-Driven), KBTU, TSIS #01
-- **Author:** Bakir Didar. The AI assistant was Claude Code (Claude Opus 5.5); see `docs/ai-log/`.
-
-## Structure
-| Path | Purpose |
+## Links
+| Item | URL |
 |---|---|
-| `content/{kk,ru,en}.json` | all visible text, one file per language (content is kept apart from presentation) |
-| `content/common.json` | language-independent data: subject codes per semester, project and profile links, email, school |
-| `build.mjs` | static site generator (Node.js, no dependencies), writes `dist/` |
-| `src/assets/` | `style.css`, `site.js` (mobile menu, remembered language), `lang-redirect.js` (site root) |
-| `src/root/` | `index.html` (language chooser) and `.htaccess` (HTTPS redirect, UTF-8, security headers) |
-| `tools/serve.js` | local static server for testing `dist/` |
-| `docs/` | requirements, design, AI log, test and deployment evidence |
+| Live website (InfinityFree, HTTPS) | https://didarbakir.freedev.app |
+| Repository | https://github.com/didarrr1/tsis01-24B031711 |
+| Vibe coding tool | Claude Code (Claude desktop app), model Claude Opus 5.5. It has no hosted project page; the full AI record is in `ai/` and `docs/evidence/` |
 
-## Commands
+## Scope
+- A trilingual personal website (Kazakh, Russian, English) with 4 pages per language.
+  - **Home:** introduction, interests, hobbies, achievements, extracurricular learning, plans.
+  - **Education:** KBTU, school, 23 completed subjects.
+  - **Experience & Projects:** work, certificates, skills, 3 GitHub projects.
+  - **Contact:** email, links, privacy statement.
+- There is no login, form, database, analytics or third-party code.
+- Requirements: `docs/01_requirements.md` and `docs/requirements.csv`.
+
+## How to run
+Requires Node.js 18 or newer; there are no npm dependencies.
 ```
-npm run build    # node build.mjs -> dist/ (12 pages: 4 pages x 3 languages)
-npm start        # build + serve dist/ on http://127.0.0.1:5190
+npm run build    # build/content/*.json + build/build.mjs -> src/ (12 pages + root + 404)
+npm run check    # 17 automated checks on src/ (markers, lang, meta, links, HTTPS, privacy)
+npm start        # build and serve src/ on http://127.0.0.1:5190
 ```
-Node.js 18 or newer. There are no npm dependencies.
+**Deploy:**
+1. Zip the contents of `src/`, including `.htaccess`.
+2. In the InfinityFree File Manager, open `htdocs/` and use **Upload & Unzip**.
+3. Check the live site in a browser. InfinityFree's bot protection blocks `curl`.
 
-## Deployment
-1. Run `npm run build`.
-2. Zip the contents of `dist/`, including `.htaccess`.
-3. In the InfinityFree File Manager, open `htdocs/` and use **Upload & Unzip**.
-4. Check the live site in a browser. InfinityFree's bot protection blocks `curl`.
+## Repository map
+| Path | Contents |
+|---|---|
+| `src/` | the website exactly as uploaded to InfinityFree `htdocs/` (generated, do not edit by hand) |
+| `build/build.mjs` | static site generator: templates, HTML escaping, the 4 pages × 3 languages |
+| `build/content/` | `kk.json`, `ru.json`, `en.json` (all visible text) and `common.json` (subjects, links, school) |
+| `build/assets/`, `build/root/` | CSS and JS; root `index.html`, `404.html` and `.htaccess` |
+| `build/tools/` | `check.mjs` (automated checks) and `serve.js` (local server) |
+| `docs/01..08_*.md` | requirements, privacy, design, testing, AI review, deployment, reflection, checkpoints |
+| `docs/requirements.csv`, `docs/tests.csv` | requirement IDs and the test results (traceability) |
+| `docs/diagrams/` | Mermaid sources (sitemap, sequence, component) and SVG wireframes |
+| `docs/evidence/` | screenshots, the initial prompt and first output, check logs, the defect log |
+| `ai/` | `exchange-01.md` to `exchange-06.md` (real AI exchanges) |
+| `submission/` | `01_Report.pdf`, `02_Source.txt`, `03_AI_Evidence.pdf`, `04_Demo.txt`, `05_presentation.pptx` |
+| `submission.json`, `LICENSES.md` | submission metadata and licences |
 
-## License
-- Code: MIT (see `LICENSE`).
-- Text content and personal information: © Didar Bakir, all rights reserved.
-- No third-party code, fonts, images or icons are used (system fonts only).
+> This repository is public. Never commit passwords, tokens, test logins or private data.
+> Every hosting platform and public URL used in this project must work over HTTPS.

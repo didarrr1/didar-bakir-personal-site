@@ -1,0 +1,17 @@
+%% Sitemap: root language chooser + 4 pages in each of 3 languages (12 pages)
+flowchart TD
+  R["/ index.html<br/>language chooser + redirect"] --> KK["/kk/"]
+  R --> RU["/ru/"]
+  R --> EN["/en/"]
+  subgraph lang ["each language folder (kk, ru, en)"]
+    H["index.html<br/>Home: intro, activities, plans"]
+    E["education.html<br/>KBTU, school, subjects"]
+    X["experience.html<br/>work, certificates, skills, projects"]
+    C["contact.html<br/>email, links, privacy"]
+    H --- E --- X --- C
+  end
+  KK --> H
+  RU --> H
+  EN --> H
+  X -.-> GH["GitHub repositories (external, HTTPS)"]
+  C -.-> LI["LinkedIn / GitHub profiles (external, HTTPS)"]

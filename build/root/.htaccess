@@ -13,6 +13,9 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "DENY"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # CSP as a real header (frame-ancestors is ignored in a <meta> tag) and HSTS for HTTPS-only access
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+  Header always set Strict-Transport-Security "max-age=31536000"
 </IfModule>
 
 # InfinityFree sends "max-age=2592000" (30 days) by default, so updates stayed invisible.
@@ -32,4 +35,5 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
   </FilesMatch>
 </IfModule>
 
-ErrorDocument 404 /en/index.html
+# 404 page uses root-absolute URLs, so it works at any requested path
+ErrorDocument 404 /404.html

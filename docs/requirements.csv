@@ -1,0 +1,37 @@
+id,type,parent,text,priority,iteration
+FR-01,FR,,"Home page shows name, short introduction, current status and a clear language selector",high,1
+FR-02,FR,,Every main page offers a language switch (KK/RU/EN) that opens the same page in the other language,high,1
+FR-03,FR,,"Education page shows KBTU, the major, study years and the previous school",high,1
+FR-04,FR,,Education page lists completed subjects by semester with course code and a short accurate description,high,1
+FR-05,FR,,"Experience page shows work experience, certificates, skills and course projects with safe public links",high,1
+FR-06,FR,,"Home page shows interests, hobbies, achievements and extracurricular learning",high,1
+FR-07,FR,,Home page shows future study and career plans,medium,1
+FR-08,FR,,"Contact page gives a university email, professional links (LinkedIn, GitHub) and a short privacy statement",high,1
+FR-09,FR,,"Navigation works on every page, collapses into a menu button on small screens and marks the current page",high,1
+FR-10,FR,,Site root sends the visitor to a saved or browser language (default English) and lists all three languages,medium,1
+FR-11,FR,,"Pages carry the grader markers: data-testid lang-kk/lang-ru/lang-en, menu, and data-section blocks",high,2
+NFR-01,NFR,,"Responsiveness: usable from 320 to 1920 px wide, no horizontal scrolling at 375 px",high,1
+NFR-02,NFR,,Usability: any section reachable in at most 2 clicks; same terms across the three languages,medium,1
+NFR-03,NFR,,"Accessibility: semantic HTML, correct lang, alt text, keyboard navigation, skip link, visible focus, AA contrast, reduced motion",high,1
+NFR-04,NFR,,"Privacy: no phone, address, grades, documents or IDs; every personal detail classified public/private/omitted",high,1
+NFR-05,NFR,,"Security: HTTPS only, no secrets in the repository, no third-party scripts, Content-Security-Policy, no stored user input",high,1
+NFR-06,NFR,,"Performance: each page under 200 KB, no framework, no web fonts",medium,1
+NFR-07,NFR,,"Maintainability: content in one JSON file per language, separate from templates and CSS; one build command",medium,1
+NFR-08,NFR,,"Compatibility: current Chrome, Firefox, Edge, mobile Safari/Chrome; UTF-8 renders Kazakh letters",high,1
+NFR-09,NFR,,Dependability: an upload becomes visible to visitors at once (HTML not cached for long); site works without JavaScript,medium,2
+US-01,US,FR-01,As a recruiter I want a short introduction so that I know in 10 seconds who Didar is,high,1
+US-02,US,FR-02,As a Kazakh-speaking teacher I want to read the site in Kazakh,high,1
+US-03,US,FR-02,As a visitor I want to switch language without getting lost,high,1
+US-04,US,FR-04,As a teacher I want to see the completed subjects,high,1
+US-05,US,FR-05,As a recruiter I want evidence of skills,high,1
+US-06,US,FR-09,As a mobile user I want to navigate on a phone,high,1
+US-07,US,FR-08,As a privacy-aware visitor I want to know what data the site collects,medium,1
+US-08,US,NFR-03,As a keyboard user I want to use the site without a mouse,medium,2
+AC-01,AC,US-01,"Given the home page in any language, When it loads, Then name, role and university are visible without scrolling on desktop and at 375 px",high,1
+AC-02,AC,US-02,"Given any page, When I select KK, Then the same page opens in Kazakh with <html lang=""kk""> and Kazakh menu, buttons, title and description",high,1
+AC-03,AC,US-03,"Given page X in language A, When I switch to language B, Then I land on page X in language B, not on the home page",high,1
+AC-04,AC,US-04,"Given the Education page, Then all 23 completed subjects are listed by semester with their course codes",high,1
+AC-05,AC,US-05,"Given the Experience page, Then work experience, certificates and at least 2 projects with working public HTTPS links are shown",high,1
+AC-06,AC,US-06,"Given a 375 px screen, When I open the menu button, Then every page link and language button is reachable and nothing overflows",high,1
+AC-07,AC,US-07,"Given the Contact page, Then a privacy statement says the site uses no cookies, trackers or forms",medium,1
+AC-08,AC,US-08,"Given any page, When I press Tab, Then a skip-to-content link appears first and every link shows a visible focus ring",medium,2

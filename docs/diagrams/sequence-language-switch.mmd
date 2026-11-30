@@ -1,0 +1,19 @@
+%% Sequence diagram: a visitor switches language on the Education page
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser
+  participant S as InfinityFree (Apache + .htaccess)
+  V->>B: opens https://didarbakir.freedev.app/
+  B->>S: GET /index.html
+  S-->>B: index.html + lang-redirect.js (Cache-Control: no-cache)
+  B->>B: lang = localStorage "lang" or navigator.language, else "en"
+  B->>S: GET /ru/index.html
+  S-->>B: page with html lang="ru"
+  V->>B: clicks "Education" in the menu
+  B->>S: GET /ru/education.html
+  S-->>B: Russian Education page
+  V->>B: clicks KK (data-testid="lang-kk")
+  B->>B: site.js saves localStorage lang = "kk"
+  B->>S: GET /kk/education.html (same page, other language)
+  S-->>B: Kazakh Education page, html lang="kk"
+  B-->>V: same section, Kazakh text
